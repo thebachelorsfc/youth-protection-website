@@ -19,7 +19,7 @@
       "url": "https://youth-protection.vercel.app",
       "operatingSystem": "Android",
       "applicationCategory": "UtilitiesApplication",
-      "softwareVersion": "0.6.7",
+      "softwareVersion": "0.6.8",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -621,6 +621,64 @@
         html{scroll-behavior:auto}
         .reveal{opacity:1;transform:none;transition:none}
       }
+
+/* CLS fix: reserve the webfont-final heights/widths of the hero text column so a late font swap cannot move .phone-stage (measured, per width/language) */
+@media (min-width:316px) and (max-width:331px){ html[lang="bn"] .hero-badge{height:36.422px;white-space:nowrap} }
+@media (min-width:294px) and (max-width:307px){ html[lang="bn"] .hero h1{height:75.719px} }
+@media (min-width:604px) and (max-width:641px){ html[lang="bn"] .hero h1{height:41.969px} }
+@media (max-width:283px){ html[lang="bn"] .hero .lede{height:192.172px} }
+@media (min-width:284px) and (max-width:311px){ html[lang="bn"] .hero .lede{height:164.719px} }
+@media (min-width:342px) and (max-width:373px){ html[lang="bn"] .hero .lede{height:137.266px} }
+@media (min-width:412px) and (max-width:447px){ html[lang="bn"] .hero .lede{height:109.813px} }
+@media (min-width:482px) and (max-width:483px){ html[lang="bn"] .hero .lede{height:119.313px} }
+@media (min-width:558px) and (max-width:901px){ html[lang="bn"] .hero .lede{height:89.484px} }
+@media (min-width:902px) and (max-width:923px){ html[lang="bn"] .hero .lede{height:119.313px} }
+@media (min-width:1062px){ html[lang="bn"] .hero .lede{height:89.484px} }
+@media (min-width:412px) and (max-width:427px){ html[lang="bn"] .hero-cta{height:117px} }
+@media (min-width:472px) and (max-width:483px){ html[lang="bn"] .hero-cta{height:105.422px} }
+@media (min-width:644px) and (max-width:663px){ html[lang="bn"] .hero-cta{height:52px} }
+@media (min-width:902px) and (max-width:923px){ html[lang="bn"] .hero-cta{height:105.422px} }
+@media (min-width:1220px) and (max-width:1257px){ html[lang="bn"] .hero-cta{height:52px} }
+@media (min-width:310px) and (max-width:333px){ html[lang="bn"] .soon-note{height:23.219px;white-space:nowrap} }
+@media (min-width:306px) and (max-width:317px){ html[lang="bn"] .trust-row{height:128.109px} }
+@media (min-width:352px) and (max-width:363px){ html[lang="bn"] .trust-row{height:82.406px} }
+@media (min-width:626px) and (max-width:649px){ html[lang="bn"] .trust-row{height:36.703px} }
+@media (min-width:1188px) and (max-width:1233px){ html[lang="bn"] .trust-row{height:36.703px} }
+@media (min-width:374px) and (max-width:397px){ html[lang="en"] .hero-badge{height:36.422px;white-space:nowrap} }
+@media (max-width:299px){ html[lang="en"] .hero h1{height:113.578px} }
+@media (min-width:404px) and (max-width:449px){ html[lang="en"] .hero h1{height:85.25px} }
+@media (min-width:1200px) and (max-width:1339px){ html[lang="en"] .hero h1{height:130.75px} }
+@media (max-width:291px){ html[lang="en"] .hero .lede{height:192.172px} }
+@media (min-width:300px) and (max-width:329px){ html[lang="en"] .hero .lede{height:164.719px} }
+@media (min-width:338px) and (max-width:373px){ html[lang="en"] .hero .lede{height:137.266px} }
+@media (min-width:444px) and (max-width:481px){ html[lang="en"] .hero .lede{height:109.813px} }
+@media (min-width:482px) and (max-width:525px){ html[lang="en"] .hero .lede{height:119.313px} }
+@media (min-width:580px) and (max-width:901px){ html[lang="en"] .hero .lede{height:89.484px} }
+@media (min-width:914px) and (max-width:1003px){ html[lang="en"] .hero .lede{height:119.313px} }
+@media (min-width:1102px){ html[lang="en"] .hero .lede{height:89.484px} }
+@media (min-width:396px) and (max-width:413px){ html[lang="en"] .hero-cta{height:117px} }
+@media (min-width:414px) and (max-width:431px){ html[lang="en"] .hero-cta{height:105.422px} }
+@media (min-width:594px) and (max-width:627px){ html[lang="en"] .hero-cta{height:52px} }
+@media (min-width:1130px) and (max-width:1191px){ html[lang="en"] .hero-cta{height:52px} }
+@media (min-width:290px) and (max-width:309px){ html[lang="en"] .soon-note{height:23.219px;white-space:nowrap} }
+@media (min-width:292px) and (max-width:309px){ html[lang="en"] .trust-row{height:128.109px} }
+@media (min-width:336px) and (max-width:355px){ html[lang="en"] .trust-row{height:82.406px} }
+@media (min-width:596px) and (max-width:631px){ html[lang="en"] .trust-row{height:36.703px} }
+@media (min-width:1134px) and (max-width:1199px){ html[lang="en"] .trust-row{height:36.703px} }
+html[lang="bn"] .hero-cta .btn-gold{width:218.859px;white-space:nowrap}
+html[lang="bn"] .hero-cta .btn-ghost{width:198.641px;white-space:nowrap}
+html[lang="bn"] .hero-cta .version-chip{width:158.625px;white-space:nowrap}
+html[lang="bn"] .trust-chip:nth-child(1){width:148.609px;white-space:nowrap}
+html[lang="bn"] .trust-chip:nth-child(2){width:153.609px;white-space:nowrap}
+html[lang="bn"] .trust-chip:nth-child(3){width:159.063px;white-space:nowrap}
+html[lang="bn"] .trust-chip:nth-child(4){width:97.234px;white-space:nowrap}
+html[lang="en"] .hero-cta .btn-gold{width:186.344px;white-space:nowrap}
+html[lang="en"] .hero-cta .btn-ghost{width:172.766px;white-space:nowrap}
+html[lang="en"] .hero-cta .version-chip{width:168.516px;white-space:nowrap}
+html[lang="en"] .trust-chip:nth-child(1){width:160.953px;white-space:nowrap}
+html[lang="en"] .trust-chip:nth-child(2){width:125.172px;white-space:nowrap}
+html[lang="en"] .trust-chip:nth-child(3){width:120.422px;white-space:nowrap}
+html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
     </style>
   </head>
   <body>
@@ -683,9 +741,9 @@
               <span data-i18n="cta_download">APK ডাউনলোড করুন</span>
             </a>
             <a class="btn btn-ghost" href="#features" data-i18n="cta_how">কীভাবে কাজ করে দেখুন</a>
-            <span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.7</span>
+            <span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.8</span>
           </div>
-          <p class="soon-note" data-i18n-html="hero_soon">Android APK • <b>v0.6.7</b> — এখনই ডাউনলোড করুন</p>
+          <p class="soon-note" data-i18n-html="hero_soon">Android APK • <b>v0.6.8</b> — এখনই ডাউনলোড করুন</p>
           <div class="trust-row">
             <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="chip_free">১০০% ফ্রি, চিরদিন</span></span>
             <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="chip_ads">কোনো বিজ্ঞাপন নেই</span></span>
@@ -1245,7 +1303,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
           <span data-i18n="cta_download">APK ডাউনলোড করুন</span>
         </a>
-        <p style="margin-top:16px"><span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.7</span></p>
+        <p style="margin-top:16px"><span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.8</span></p>
       </div>
     </section>
 
@@ -1332,8 +1390,8 @@
           hero_badge:'100% Free • No Ads • For Everyone, Everywhere',
           hero_h1:'<span class="hw">Permanent</span> <span class="hw">freedom</span> <span class="hw">from</span> <span class="gold"><span class="hw">bad</span> <span class="hw">sites</span></span> <span class="hw">—</span> <span class="hw">in</span> <span class="hw">one</span> <span class="hw">tap.</span>',
           hero_lede:'Turn Youth Protection on once and adult sites stay blocked via Private DNS — and turning it off means passing a hard Unlock Exam. Plus daily religious motivation, and a rank worth earning for every clean day.',
-          cta_download:'Download APK', cta_how:'See how it works', version_label:'Current version: v0.6.7',
-          hero_soon:'Android APK • <b>v0.6.7</b> — download it now.',
+          cta_download:'Download APK', cta_how:'See how it works', version_label:'Current version: v0.6.8',
+          hero_soon:'Android APK • <b>v0.6.8</b> — download it now.',
           chip_free:'100% free, forever', chip_ads:'No ads, ever', chip_track:'No tracking', chip_lang:'5 languages',
           p_on:'Protection ON — intention made',
           d4_greet:'Assalamu Alaikum', d4_name:'Saidul Mostafa', d4_date:'Monday, 30 November 2026',
