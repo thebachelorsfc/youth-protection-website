@@ -308,9 +308,10 @@
       .show-cap{color:var(--hero-muted);font-size:.92rem}
       .show-cap b{color:#ecd27c}
       .show-dots{display:flex;gap:2px}
-      .show-dot{background:none;border:0;padding:10px 5px;min-height:0;display:grid;place-items:center}
-      .show-dot i{display:block;width:8px;height:8px;border-radius:99px;background:rgba(238,247,240,.32);transition:width .3s ease,background .3s ease}
-      .show-dot.on i{width:26px;background:#e9c95c}
+      .show-dot{min-width:24px;min-height:24px;display:inline-flex;align-items:center;justify-content:center;padding:0;background:transparent;border:none}
+      .show-dot i{display:none}
+      .show-dot::after{content:"";display:block;width:8px;height:8px;border-radius:99px;background:rgba(238,247,240,.32);transition:width .3s ease,background .3s ease}
+      .show-dot.on::after{width:26px;background:#e9c95c}
       .p-on{
         display:flex;align-items:center;gap:9px;background:rgba(67,214,138,.1);
         border:1px solid rgba(67,214,138,.35);color:#7fe6ab;border-radius:13px;
@@ -728,6 +729,7 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
       </nav>
     </header>
 
+    <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="top">
       <div class="wrap hero-in">
@@ -804,7 +806,7 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
               </div>
               <!-- 2 · PROTECTION (Design 4) -->
               <div class="p-slide">
-                <h3 class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="pr_title">সুরক্ষা</h3>
+                <p class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="pr_title">সুরক্ষা</p>
                 <div class="p-on"><span class="dot"></span><span data-i18n="pr_status">সুরক্ষা চালু — DNS filtering সক্রিয়</span></div>
                 <div class="d4-card">
                   <div style="display:flex;align-items:center;gap:11px">
@@ -831,7 +833,7 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
               </div>
               <!-- 3 · JOURNEY (Design 4) -->
               <div class="p-slide">
-                <h3 class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="tab_journey">যাত্রা</h3>
+                <p class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="tab_journey">যাত্রা</p>
                 <div class="d4-tiles">
                   <div class="d4-tile"><b>3</b><span data-i18n="d4_tile_streak">ধারাবাহিকতা (দিন)</span></div>
                   <div class="d4-tile"><b>3</b><span data-i18n="d4_tile_total">মোট পরিষ্কার দিন</span></div>
@@ -857,14 +859,14 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
               </div>
               <!-- 4 · MOTIVATION (Design 4) -->
               <div class="p-slide">
-                <h3 class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="tab_mot">অনুপ্রেরণা</h3>
+                <p class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="tab_mot">অনুপ্রেরণা</p>
                 <div class="d4-card">
                   <p class="d4-sec"><span data-i18n="mo_verse_h">আজকের আয়াত</span></p>
                   <span class="d4-arabic" lang="ar" dir="rtl">إِنَّ مَعَ الْعُسْرِ يُسْرًا</span>
                   <span class="p-quote" data-i18n="mo_verse">“নিশ্চয়ই কষ্টের সঙ্গেই স্বস্তি রয়েছে।”</span>
                   <span class="p-ref" data-i18n="mo_verse_ref">সূরা আশ-শারহ — ৯৪:৬</span>
                 </div>
-                <div class="d4-chips" role="list" aria-label="Motivation themes">
+                <div class="d4-chips">
                   <span class="d4-chip on" data-i18n="d4_th1">ধৈর্য</span>
                   <span class="d4-chip" data-i18n="d4_th2">তওবা</span>
                   <span class="d4-chip" data-i18n="d4_th3">আশা</span>
@@ -906,7 +908,7 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
               </div>
                 </div>
               </div>
-<div class="p-tabs" role="tablist" aria-label="App screens">
+<div class="p-tabs">
                 <button type="button" class="on" data-slide="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-i18n="tab_home">হোম</span></button>
                 <button type="button" data-slide="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/></svg><span data-i18n="tab_prot">সুরক্ষা</span></button>
                 <button type="button" data-slide="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg><span data-i18n="tab_journey">যাত্রা</span></button>
@@ -1306,6 +1308,7 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
         <p style="margin-top:16px"><span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.8</span></p>
       </div>
     </section>
+    </main>
 
     <footer>
       <div class="wrap foot-in">
