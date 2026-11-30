@@ -107,6 +107,9 @@
       }
       .tag::before{content:"";width:26px;height:2px;background:var(--gold-bright);border-radius:2px}
       [data-theme="dark"] .tag{color:var(--gold-bright)}
+      .dev-site{color:var(--gold);font-weight:700;text-decoration:none}
+      [data-theme="dark"] .dev-site{color:var(--gold-bright)}
+      .dev-site:hover{text-decoration:underline}
 
       /* ---------- Nav ---------- */
       header.nav{
@@ -1055,6 +1058,7 @@
             </div>
             <p style="color:var(--ink-soft);font-size:.99rem;margin-bottom:13px" data-i18n="dev_story_1">পেশায় আমি একজন English-এর শিক্ষক — প্রতিদিন চোখের সামনে দেখি, কীভাবে adult কনটেন্ট আর online gambling নীরবে একটা প্রজন্মের মনোযোগ, চরিত্র আর ভবিষ্যৎ কেড়ে নিচ্ছে। আমি বুঝেছি, শুধু উপদেশে কাজ হয় না — দরকার এমন একটা হাতিয়ার, যা প্রলোভনের মুহূর্তে সত্যিকারের বাধা হয়ে দাঁড়ায়।</p>
             <p style="color:var(--ink-soft);font-size:.99rem" data-i18n="dev_story_2">সেই ভাবনা থেকেই আমি Youth Protection বানিয়েছি: এক ট্যাপে সুরক্ষা, বন্ধ করতে কঠিন পরীক্ষা, প্রতিদিনের ধর্মীয় অনুপ্রেরণা, আর প্রতিটি পরিষ্কার দিনের জন্য সম্মানের rank। আমার বিশ্বাস — প্রযুক্তি যদি যুবকদের ধ্বংসের পথে টানতে পারে, সেই প্রযুক্তিই পারে তাদের রক্ষা করতে।</p>
+            <p style="margin-top:14px"><a class="dev-site" href="https://saidul-mostafa-chowdhury.vercel.app" target="_blank" rel="noopener"><span data-i18n="dev_site">আমার personal website</span> ↗</a></p>
           </div>
           <div style="display:flex;flex-direction:column;gap:18px">
             <div class="trans-card reveal" style="flex:1">
@@ -1387,7 +1391,7 @@
           dev_tag:'From the Developer', dev_h2:'Who built this app — and why?',
           dev_p:'No company. No investors. My dream — to protect the youth.',
           dev_role:'Founder & Developer, Youth Protection',
-          dev_site:'My Personal Website',
+          dev_site:'My personal website',
           dev_profile_label:'Personal Website Profile',
           dev_profile_desc:'My own story, teaching, writing and work — in my own words, in one place.',
           dev_profile_visit:'Visit my profile',
