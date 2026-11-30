@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Youth Protection — a free, ad-free Android app that blocks adult sites via Private DNS, and turns every clean day into a rank worth sharing." />
+    <link rel="canonical" href="https://youth-protection.vercel.app/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Youth Protection — Free App to Block Adult Sites" />
+    <meta property="og:description" content="Youth Protection — a free, ad-free Android app that blocks adult sites via Private DNS, and turns every clean day into a rank worth sharing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://youth-protection.vercel.app/" />
+    <link rel="icon" href="data:," />
+    <title>Youth Protection — Free App to Block Adult Sites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f3f6f2;
+        --bg-soft:#e9efe8;
+        --surface:#ffffff;
+        --surface-2:#f7faf6;
+        --ink:#12211a;
+        --ink-soft:#33463b;
+        --muted:#5a6b61;
+        --line:#d9e3d8;
+        --green:#0f4d33;
+        --green-deep:#093322;
+        --green-bright:#177a4f;
+        --gold:#a87f14;
+        --gold-bright:#c49a2b;
+        --gold-soft:#f3e9c8;
+        --red:#b42318;
+        --hero-bg:linear-gradient(160deg,#0d3d29 0%,#082a1d 58%,#061f15 100%);
+        --hero-ink:#eef7f0;
+        --hero-muted:#b9d2c0;
+        --shadow:0 18px 44px rgba(9,40,26,.14);
+        --radius:18px;
+        color-scheme:light;
+      }
+      [data-theme="dark"]{
+        --bg:#0a120d;
+        --bg-soft:#0e1a12;
+        --surface:#121e16;
+        --surface-2:#16241b;
+        --ink:#edf5ef;
+        --ink-soft:#cfe0d4;
+        --muted:#a7bcae;
+        --line:#26392c;
+        --green:#2f9e6e;
+        --green-deep:#0b3524;
+        --green-bright:#3cb179;
+        --gold:#d9b23c;
+        --gold-bright:#e5c558;
+        --gold-soft:#2c270f;
+        --shadow:0 18px 44px rgba(0,0,0,.45);
+        color-scheme:dark;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Hind Siliguri","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+      }
+      .en{font-family:"Manrope","Hind Siliguri",system-ui,sans-serif}
+      img,svg{display:block}
+      a{color:inherit}
+      button{font:inherit;cursor:pointer}
+      button,[role="button"],summary,select{min-height:2.25rem}
+      .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+      h1,h2,h3{line-height:1.22;margin:0;font-weight:700}
+      p{margin:0}
+      .sec{padding:84px 0}
+      .sec-head{max-width:720px;margin-bottom:42px}
+      .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.01em;margin-bottom:12px}
+      .sec-head p{color:var(--muted);font-size:1.06rem}
+      .tag{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+        color:var(--green);margin-bottom:14px;
+      }
+      .tag::before{content:"";width:26px;height:2px;background:var(--gold-bright);border-radius:2px}
+      [data-theme="dark"] .tag{color:var(--gold-bright)}
+
+      /* ---------- Nav ---------- */
+      header.nav{
+        position:sticky;top:0;z-index:60;
+        background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav-in{display:flex;align-items:center;gap:18px;height:66px}
+      .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:1.06rem;letter-spacing:-.01em}
+      .brand .mark{
+        width:38px;height:38px;border-radius:11px;flex:none;
+        background:linear-gradient(150deg,#12573a,#082a1d);
+        display:grid;place-items:center;border:1px solid rgba(196,154,43,.55);
+      }
+      .brand small{display:block;font-weight:600;font-size:.68rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+      nav.links{display:flex;gap:2px;margin-left:auto}
+      nav.links a{
+        text-decoration:none;font-weight:600;font-size:.95rem;color:var(--ink-soft);position:relative;
+        padding:9px 14px;border-radius:10px;min-height:2.25rem;display:inline-flex;align-items:center;
+        transition:color .2s ease,background .2s ease;
+      }
+      nav.links a::after{
+        content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;
+        background:linear-gradient(90deg,var(--gold-bright),var(--gold));
+        transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+      }
+      nav.links a:hover{background:var(--bg-soft);color:var(--ink)}
+      nav.links a:hover::after{transform:scaleX(1)}
+      .nav-actions{display:flex;align-items:center;gap:8px;margin-left:6px}
+      .icon-btn{
+        width:40px;height:40px;border-radius:11px;border:1px solid var(--line);
+        background:var(--surface);color:var(--ink);display:grid;place-items:center;padding:0;
+      }
+      .icon-btn:hover{border-color:var(--gold-bright)}
+      .lang-btn{
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:11px;padding:0 13px;font-weight:700;font-size:.88rem;min-height:40px;
+      }
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        border-radius:13px;font-weight:700;text-decoration:none;border:0;
+        padding:13px 24px;min-height:52px;font-size:1rem;line-height:1.2;text-align:center;
+      }
+      .btn-gold{background:linear-gradient(160deg,#dcb83f,#b98f1c);color:#231a02;box-shadow:0 10px 26px rgba(185,143,28,.35)}
+      .btn-gold:hover{filter:brightness(1.06)}
+      .btn-ghost{background:transparent;color:var(--hero-ink);border:1.5px solid rgba(238,247,240,.4)}
+      .btn-ghost:hover{border-color:var(--gold-bright)}
+      .btn-nav{padding:9px 18px;min-height:42px;font-size:.94rem;border-radius:11px}
+      @media (max-width:900px){ nav.links{display:none} }
+      @media (max-width:480px){ .brand small{display:none} .btn-nav{display:none} }
+
+      /* ---------- Header menu (top-right) ---------- */
+      .menu-btn{display:none;transition:border-color .2s ease,background .2s ease,color .2s ease}
+      .menu-btn[aria-expanded="true"]{border-color:var(--gold-bright);background:var(--gold-soft);color:var(--gold)}
+      .mobile-menu{
+        display:none;position:absolute;top:calc(100% + 10px);right:16px;left:16px;overflow:hidden;
+        background:linear-gradient(180deg,var(--surface),var(--surface-2));
+        border:1px solid color-mix(in srgb,var(--gold-bright) 42%,var(--line));border-radius:20px;
+        box-shadow:var(--shadow),0 10px 34px rgba(185,143,28,.10);padding:16px 10px 10px;z-index:70;
+      }
+      .mobile-menu::before{
+        content:"";position:absolute;top:0;left:0;right:0;height:3px;
+        background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--gold));
+      }
+      .mobile-menu.open{display:block;animation:mmIn .22s ease}
+      @keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){ .mobile-menu.open{animation:none} }
+      .mm-head{
+        font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--gold);padding:0 12px 8px;
+      }
+      .mobile-menu a{
+        display:flex;align-items:center;gap:12px;position:relative;
+        text-decoration:none;font-weight:700;font-size:1rem;color:var(--ink);
+        padding:10px 12px;border-radius:12px;min-height:54px;
+        transition:background .18s ease;
+      }
+      .mobile-menu a + a::before{
+        content:"";position:absolute;top:0;left:60px;right:12px;height:1px;
+        background:color-mix(in srgb,var(--line) 62%,transparent);
+      }
+      .mobile-menu a:hover,.mobile-menu a:active{background:color-mix(in srgb,var(--gold-soft) 55%,transparent)}
+      .mm-ic{
+        width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;
+        background:var(--gold-soft);color:var(--gold);
+        border:1px solid color-mix(in srgb,var(--gold-bright) 30%,transparent);
+      }
+      [data-theme="dark"] .mm-ic{color:var(--gold-bright)}
+      .mm-label{flex:1}
+      .mm-chev{color:var(--gold);flex:none;transition:transform .2s ease}
+      .mobile-menu a:hover .mm-chev{transform:translateX(3px)}
+      .mm-foot{border-top:1px solid var(--line);margin-top:8px;padding:12px 4px 4px}
+      .mm-foot .btn{width:100%}
+      @media (max-width:900px){
+        .menu-btn{display:grid}
+        .mobile-menu{left:auto;width:min(344px,calc(100vw - 32px))}
+      }
+
+      /* ---------- Hero ---------- */
+      .hero{background:var(--hero-bg);color:var(--hero-ink);overflow:hidden;position:relative}
+      .hero::after{
+        content:"";position:absolute;inset:auto -140px -220px auto;width:560px;height:560px;border-radius:50%;
+        border:1.5px solid rgba(196,154,43,.22);pointer-events:none;
+      }
+      .hero::before{
+        content:"";position:absolute;inset:auto -60px -300px auto;width:560px;height:560px;border-radius:50%;
+        border:1.5px solid rgba(196,154,43,.12);pointer-events:none;
+      }
+      .hero-in{
+        display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;
+        padding:74px 0 84px;position:relative;z-index:1;
+      }
+      .hero-badge{
+        display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(196,154,43,.5);
+        color:#ecd27c;border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:600;margin-bottom:22px;
+      }
+      .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#43d68a;box-shadow:0 0 0 4px rgba(67,214,138,.18)}
+      .hero h1{font-size:clamp(2.15rem,4.6vw,3.35rem);letter-spacing:-.015em;margin-bottom:18px}
+      .hero h1 .gold{color:#e9c95c}
+      .hero .lede{color:var(--hero-muted);font-size:1.13rem;max-width:34rem;margin-bottom:30px}
+      .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-bottom:14px}
+      .soon-note{font-size:.88rem;color:var(--hero-muted)}
+      .soon-note b{color:#ecd27c;font-weight:700}
+      .version-chip{
+        display:inline-flex;align-items:center;font-size:.85rem;font-weight:700;color:#ecd27c;
+        border:1px solid rgba(196,154,43,.5);border-radius:999px;padding:8px 14px;
+      }
+      .trust-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+      .trust-chip{
+        display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:600;
+        border:1px solid rgba(238,247,240,.22);border-radius:999px;padding:6px 13px;color:var(--hero-ink);
+      }
+      .trust-chip svg{color:#43d68a;flex:none}
+      @media (max-width:900px){ .hero-in{grid-template-columns:1fr;padding:56px 0 64px} }
+
+      /* ---------- Phone mockups ---------- */
+      .phone-stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+      .phone{
+        width:min(320px,86vw);border-radius:44px;padding:11px;
+        background:#0a0f0c;border:1px solid rgba(196,154,43,.4);
+        box-shadow:0 34px 70px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.03);
+      }
+      .phone-screen{
+        border-radius:35px;overflow:hidden;background:#0d1a12;color:#eaf5ec;
+        min-height:600px;display:flex;flex-direction:column;position:relative;
+      }
+      .phone-screen::before{
+        content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+        width:96px;height:22px;border-radius:12px;background:#05080a;z-index:3;
+      }
+      .p-status{display:flex;justify-content:space-between;padding:12px 22px 4px;font-size:.72rem;color:#9db8a6;font-weight:600}
+      .p-head{display:flex;align-items:center;gap:9px;padding:12px 18px 6px}
+      .p-head .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(150deg,#12573a,#082a1d);border:1px solid rgba(196,154,43,.55);display:grid;place-items:center}
+      .p-head b{font-size:.95rem}
+      .p-head span{margin-left:auto;font-size:.7rem;color:#9db8a6}
+      .p-viewport{overflow:hidden;flex:1 1 auto}
+      .p-track{display:flex;min-height:100%;transition:transform .55s cubic-bezier(.22,.8,.3,1)}
+      .p-slide{flex:0 0 100%;min-width:0;padding:10px 18px 18px;display:flex;flex-direction:column;gap:13px}
+      @media (prefers-reduced-motion:reduce){ .p-track{transition:none} }
+      .p-toggle-card{display:flex;align-items:center;gap:11px;background:#15251b;border:1px solid #274434;border-radius:15px;padding:13px 14px}
+      .p-toggle-card b{font-size:.95rem;display:block}
+      .p-toggle-card .sub{font-size:.74rem;color:#9db8a6;display:block}
+      .p-tg-ic{width:38px;height:38px;border-radius:11px;background:rgba(233,201,92,.13);color:#e9c95c;display:grid;place-items:center;flex:none}
+      .p-switch{width:46px;height:26px;border-radius:999px;background:#2f9e6e;position:relative;flex:none}
+      .p-switch i{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+      .p-list{display:flex;flex-direction:column;gap:9px}
+      .p-row{display:flex;align-items:center;gap:11px;background:#15251b;border:1px solid #274434;border-radius:14px;padding:10px 13px}
+      .p-row b{font-size:.86rem;flex:1}
+      .p-row-v{font-size:.72rem;color:#9db8a6;text-align:right}
+      .p-row-ic{width:32px;height:32px;border-radius:10px;background:rgba(67,214,138,.12);color:#7fe6ab;display:grid;place-items:center;flex:none}
+      .p-row-ic.gold{background:rgba(233,201,92,.13);color:#e9c95c}
+      .p-exam{display:flex;gap:11px;align-items:flex-start;background:linear-gradient(150deg,#173527,#10241a);border:1px solid rgba(196,154,43,.35);border-radius:15px;padding:13px 14px}
+      .p-exam b{font-size:.88rem;display:block;margin-bottom:2px}
+      .p-exam p{font-size:.78rem;color:#b9d2c0}
+      .p-sec-t{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9db8a6}
+      .p-badges{display:flex;gap:10px}
+      .p-badge{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;background:#15251b;border:1px solid #274434;border-radius:14px;padding:10px 4px;font-size:.68rem;color:#9db8a6}
+      .p-badge .bd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#223829;color:#7d9685}
+      .p-badge.got{border-color:rgba(233,201,92,.45);color:#dceadf}
+      .p-badge.got .bd{background:radial-gradient(circle at 35% 30%,#f0d47a,#b98f1c);color:#231a02}
+      .p-prof{display:flex;align-items:center;gap:13px;background:#15251b;border:1px solid #274434;border-radius:15px;padding:14px}
+      .p-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(150deg,#12573a,#082a1d);border:1.5px solid rgba(196,154,43,.6);display:grid;place-items:center;color:#e9c95c;flex:none}
+      .p-prof b{font-size:.98rem;display:block}
+      .p-prof span{font-size:.76rem;color:#9db8a6}
+      .p-quote{display:block;font-size:.95rem;color:#fff}
+      .p-ref{display:block;margin-top:6px;font-size:.72rem;color:#9db8a6}
+      .show-ctl{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+      .show-cap{color:var(--hero-muted);font-size:.92rem}
+      .show-cap b{color:#ecd27c}
+      .show-dots{display:flex;gap:2px}
+      .show-dot{background:none;border:0;padding:10px 5px;min-height:0;display:grid;place-items:center}
+      .show-dot i{display:block;width:8px;height:8px;border-radius:99px;background:rgba(238,247,240,.32);transition:width .3s ease,background .3s ease}
+      .show-dot.on i{width:26px;background:#e9c95c}
+      .p-on{
+        display:flex;align-items:center;gap:9px;background:rgba(67,214,138,.1);
+        border:1px solid rgba(67,214,138,.35);color:#7fe6ab;border-radius:13px;
+        padding:9px 13px;font-weight:700;font-size:.86rem;
+      }
+      .p-on .dot{width:8px;height:8px;border-radius:50%;background:#43d68a}
+      .ring-wrap{display:grid;place-items:center;padding:8px 0 2px;position:relative}
+      .ring-num{position:absolute;text-align:center}
+      .ring-num b{font-size:2.5rem;line-height:1;font-weight:800;color:#fff}
+      .ring-num span{display:block;font-size:.78rem;color:#9db8a6;margin-top:3px}
+      .p-timer{text-align:center;font-variant-numeric:tabular-nums;color:#ecd27c;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+      .p-rank{
+        display:flex;align-items:center;gap:11px;background:#15251b;border:1px solid #274434;
+        border-radius:15px;padding:12px 14px;
+      }
+      .p-rank .medal{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d47a,#b98f1c);display:grid;place-items:center;color:#231a02;flex:none}
+      .p-rank b{font-size:.92rem;display:block}
+      .p-rank span{font-size:.74rem;color:#9db8a6}
+      .p-bar{height:6px;border-radius:4px;background:#223829;overflow:hidden;margin-top:7px}
+      .p-bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#2f9e6e,#e9c95c);border-radius:4px}
+      .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .p-mini{background:#15251b;border:1px solid #274434;border-radius:14px;padding:11px 13px}
+      .p-mini b{font-size:1.02rem;display:block}
+      .p-mini span{font-size:.72rem;color:#9db8a6}
+      .p-verse{background:linear-gradient(150deg,#173527,#10241a);border:1px solid rgba(196,154,43,.35);border-radius:15px;padding:13px 15px;font-size:.85rem;color:#dceadf}
+      .p-verse b{color:#ecd27c;display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+      .p-tabs{
+        display:flex;justify-content:space-around;border-top:1px solid #223829;
+        padding:10px 6px 16px;background:#0a140d;
+      }
+      .p-tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.6rem;color:#7d9685}
+      .p-tabs div.on{color:#e9c95c}
+      .p-tabs svg{width:19px;height:19px}
+
+
+      /* ---------- Phone mockup — Design 4 (v0.6.x) + manual controls ---------- */
+      .serif{font-family:"Noto Serif Bengali","Playfair Display",serif}
+      .phone-wrap{position:relative;width:min(320px,86vw)}
+      .phone-wrap .phone{width:100%}
+      .phone-stage{position:relative}
+      .phone-arrow{
+        position:absolute;top:308px;transform:translateY(-50%);z-index:8;
+        width:44px;height:44px;border-radius:50%;border:1px solid rgba(233,201,92,.55);
+        background:rgba(8,26,17,.92);color:#e9c95c;display:grid;place-items:center;padding:0;
+        box-shadow:0 10px 24px rgba(0,0,0,.45);
+      }
+      .phone-arrow:hover{background:#143626;color:#f0d47a}
+      .phone-arrow.prev{left:-16px}
+      .phone-arrow.next{right:-16px}
+      @media (max-width:480px){ .phone-arrow.prev{left:-8px} .phone-arrow.next{right:-8px} .phone-arrow{width:40px;height:40px} }
+      .phone-screen{background:radial-gradient(120% 90% at 50% 0%,#143626 0%,#0d2317 46%,#08170f 100%)}
+      .p-slide{gap:11px;padding:10px 14px 12px}
+      .d4-card{
+        background:linear-gradient(165deg,#173d29,#0f2a1c);
+        border:1px solid rgba(233,201,92,.20);border-radius:20px;
+        box-shadow:0 12px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);
+        padding:14px;
+      }
+      .d4-greet{display:flex;align-items:flex-start;gap:10px;padding:2px 2px 0}
+      .d4-greet .hi{font-size:.74rem;color:#e9c95c;font-weight:700;letter-spacing:.02em;display:block}
+      .d4-greet b{font-size:1.06rem;display:block;line-height:1.25}
+      .d4-greet .date{font-size:.70rem;color:#9db8a6;display:block;margin-top:1px}
+      .d4-avatar{width:40px;height:40px;border-radius:50%;flex:none;margin-left:auto;background:radial-gradient(circle at 35% 30%,#f0d47a,#b98f1c);color:#231a02;display:grid;place-items:center;font-weight:800;font-size:.95rem;border:2px solid rgba(255,255,255,.25)}
+      .d4-avatar.lg{width:56px;height:56px;font-size:1.25rem;margin-left:0}
+      .d4-ring-card{text-align:center}
+      .d4-ring-wrap{display:grid;place-items:center;position:relative;padding:2px 0}
+      .d4-ring-num{position:absolute;text-align:center}
+      .d4-ring-num b{font-size:2.6rem;line-height:1;color:#fff;display:block}
+      .d4-ring-num span{font-size:.72rem;color:#b9d2c0;display:block;margin-top:2px}
+      .d4-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:800;background:rgba(233,201,92,.14);border:1px solid rgba(233,201,92,.45);color:#f0d47a}
+      .d4-on{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.74rem;color:#7fe6ab;font-weight:700;margin-top:7px}
+      .d4-on i{width:8px;height:8px;border-radius:50%;background:#43d68a;box-shadow:0 0 0 4px rgba(67,214,138,.16)}
+      .d4-sec{font-size:.70rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9db8a6;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+      .d4-sec b{color:#e9c95c;letter-spacing:0;text-transform:none;font-size:.74rem}
+      .d4-prayers{display:flex;justify-content:space-between;gap:6px}
+      .d4-prayer{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.62rem;color:#9db8a6;flex:1}
+      .d4-prayer i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#223829;color:#7d9685;border:1.5px solid #2c4a36;font-style:normal}
+      .d4-prayer.done{color:#dceadf}
+      .d4-prayer.done i{background:radial-gradient(circle at 35% 30%,#3cb179,#177a4f);border-color:#3cb179;color:#fff}
+      .d4-verse-mini{font-size:.80rem;color:#dceadf;line-height:1.5}
+      .d4-verse-mini b{color:#e9c95c;display:block;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+      .d4-arabic{font-size:1.12rem;line-height:1.9;color:#fff;text-align:right;direction:rtl;display:block;margin:4px 0 6px}
+      .d4-chips{display:flex;flex-wrap:wrap;gap:6px}
+      .d4-chip{border:1px solid #2c4a36;background:#12241a;color:#b9d2c0;border-radius:999px;padding:5px 11px;font-size:.72rem;font-weight:700}
+      .d4-chip.on{background:linear-gradient(160deg,#dcb83f,#b98f1c);color:#231a02;border-color:transparent}
+      .d4-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+      .d4-row:first-of-type{border-top:0}
+      .d4-row b{font-size:.84rem;flex:1}
+      .d4-row .v{font-size:.70rem;color:#9db8a6;text-align:right}
+      .d4-row .v.up{color:#e9c95c;font-weight:800}
+      .d4-tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+      .d4-tile{background:linear-gradient(165deg,#173d29,#0f2a1c);border:1px solid rgba(233,201,92,.18);border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+      .d4-tile b{font-size:1.05rem;display:block;color:#fff}
+      .d4-tile span{font-size:.62rem;color:#9db8a6;display:block;line-height:1.35}
+      .d4-rung{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:13px;border:1px solid transparent}
+      .d4-rung + .d4-rung{margin-top:5px}
+      .d4-rung .n{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid #2c4a36;color:#7d9685;font-size:.72rem;font-weight:800}
+      .d4-rung b{font-size:.84rem;flex:1}
+      .d4-rung span{font-size:.68rem;color:#9db8a6}
+      .d4-rung.now{background:rgba(233,201,92,.10);border-color:rgba(233,201,92,.55)}
+      .d4-rung.now .n{background:#e9c95c;color:#231a02;border-color:#e9c95c}
+      .d4-rung.now span{color:#e9c95c;font-weight:800}
+      .d4-rung.lock{opacity:.62}
+      /* Floating pill bottom nav */
+      .p-tabs{
+        display:flex;justify-content:space-between;gap:2px;
+        margin:0 12px 12px;padding:7px 8px;border-radius:999px;
+        background:rgba(10,24,16,.96);border:1px solid rgba(233,201,92,.35);
+        box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+      }
+      .p-tabs button{
+        flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+        font-size:.58rem;color:#8fae99;background:none;border:0;border-radius:999px;padding:6px 2px;min-height:44px;
+      }
+      .p-tabs button.on{color:#231a02;background:linear-gradient(160deg,#e9c95c,#c49a2b);font-weight:800}
+      .p-tabs svg{width:18px;height:18px}
+      .show-dot{cursor:pointer}
+
+      /* ---------- Fact strip ---------- */
+      .facts{background:var(--surface);border-bottom:1px solid var(--line)}
+      .facts-in{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+      .fact{padding:30px 22px;text-align:center;border-left:1px solid var(--line)}
+      .fact:first-child{border-left:0}
+      .fact b{font-size:1.9rem;font-weight:800;display:block;color:var(--green);letter-spacing:-.02em}
+      [data-theme="dark"] .fact b{color:var(--gold-bright)}
+      .fact span{color:var(--muted);font-size:.92rem;font-weight:600}
+      @media (max-width:760px){ .facts-in{grid-template-columns:1fr 1fr} .fact:nth-child(3){border-left:0} .fact{border-top:1px solid var(--line)} .fact:nth-child(-n+2){border-top:0} }
+
+      /* ---------- Features ---------- */
+      .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:960px){ .feat-grid{grid-template-columns:1fr 1fr} }
+      @media (max-width:620px){ .feat-grid{grid-template-columns:1fr} }
+      .feat{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:26px 24px;box-shadow:0 2px 10px rgba(9,40,26,.04);
+      }
+      .feat .ic{
+        width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;
+        background:var(--gold-soft);color:var(--gold);
+      }
+      [data-theme="dark"] .feat .ic{color:var(--gold-bright)}
+      .feat h3{font-size:1.13rem;margin-bottom:8px}
+      .feat p{color:var(--muted);font-size:.97rem}
+      .feat .pill{
+        display:inline-block;margin-top:13px;font-size:.76rem;font-weight:700;letter-spacing:.04em;
+        background:var(--bg-soft);color:var(--green);border-radius:999px;padding:4px 11px;
+      }
+      [data-theme="dark"] .feat .pill{color:var(--gold-bright)}
+      .feat.wide{grid-column:span 2}
+      @media (max-width:620px){ .feat.wide{grid-column:span 1} }
+      .feat-group-label{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+      .feat-group-label h3{font-size:1.18rem}
+      .feat-group-label .line{flex:1;height:1px;background:var(--line)}
+      .feat-group-label.upcoming{margin-top:44px}
+      .feat-group-note{color:var(--muted);font-size:.97rem;margin:-8px 0 18px;max-width:44rem}
+      .feat.upcoming{background:var(--surface-2);border-style:dashed;box-shadow:none}
+      .feat.upcoming h3,.feat.upcoming p{opacity:.82}
+      .up-tag{
+        display:inline-flex;align-items:center;gap:6px;margin-bottom:13px;
+        font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+        background:linear-gradient(160deg,#dcb83f,#b98f1c);color:#231a02;
+        border-radius:999px;padding:4px 12px;
+      }
+
+      /* ---------- Journey ---------- */
+      .journey{background:var(--green-deep);color:#eef7f0}
+      .journey .tag{color:#e9c95c}
+      .journey .sec-head p{color:#b9d2c0}
+      .journey-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:start}
+      @media (max-width:900px){ .journey-grid{grid-template-columns:1fr} }
+      .ladder{display:flex;flex-direction:column;gap:8px}
+      .rung{
+        display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.045);
+        border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:11px 16px;
+      }
+      .rung .n{
+        width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;
+        border:1.5px solid rgba(233,201,92,.5);color:#e9c95c;font-size:.8rem;font-weight:800;
+      }
+      .rung b{font-size:.99rem}
+      .rung span{margin-left:auto;font-size:.82rem;color:#9db8a6;font-weight:600;white-space:nowrap}
+      .rung.done{border-color:rgba(67,214,138,.4)}
+      .rung.done .n{background:#2f9e6e;border-color:#2f9e6e;color:#fff}
+      .rung.now{border-color:#e9c95c;background:rgba(233,201,92,.09)}
+      .rung.now .n{background:#e9c95c;color:#231a02;border-color:#e9c95c}
+      .share-card{
+        margin-top:22px;background:linear-gradient(150deg,#14402a,#0a2a1c);
+        border:1px solid rgba(196,154,43,.45);border-radius:var(--radius);padding:24px;
+      }
+      .share-card h3{color:#e9c95c;margin-bottom:8px;font-size:1.1rem}
+      .share-card p{color:#cfe0d4;font-size:.97rem}
+      .journey-points{display:flex;flex-direction:column;gap:20px;margin-top:6px}
+      .jpoint{display:flex;gap:15px}
+      .jpoint .ic{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(233,201,92,.13);color:#e9c95c;display:grid;place-items:center}
+      .jpoint h3{font-size:1.06rem;margin-bottom:4px}
+      .jpoint p{color:#b9d2c0;font-size:.96rem}
+
+      /* ---------- Transparency ---------- */
+      .trans-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      @media (max-width:820px){ .trans-grid{grid-template-columns:1fr} }
+      .trans-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+      .trans-card h3{font-size:1.15rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+      .trans-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+      .trans-card li{display:flex;gap:12px;font-size:.98rem;color:var(--ink-soft)}
+      .trans-card li b{color:var(--ink)}
+      .trans-card li svg{flex:none;margin-top:4px}
+      .ok-ic{color:var(--green-bright)}
+      .no-ic{color:var(--red)}
+      .honest{
+        margin-top:18px;border:1.5px dashed var(--gold-bright);border-radius:var(--radius);
+        background:var(--gold-soft);padding:24px 26px;color:var(--ink);
+      }
+      [data-theme="dark"] .honest{background:rgba(196,154,43,.08)}
+      .honest h3{font-size:1.05rem;margin-bottom:7px}
+      .honest p{font-size:.97rem;color:var(--ink-soft)}
+
+      /* ---------- Install steps ---------- */
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:960px){ .steps{grid-template-columns:1fr 1fr} }
+      @media (max-width:560px){ .steps{grid-template-columns:1fr} }
+      .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+      .step .num{
+        font-size:.8rem;font-weight:800;letter-spacing:.1em;color:var(--gold);
+        display:flex;align-items:center;gap:10px;margin-bottom:13px;text-transform:uppercase;
+      }
+      .step .num::after{content:"";flex:1;height:1px;background:var(--line)}
+      .step h3{font-size:1.05rem;margin-bottom:7px}
+      .step p{color:var(--muted);font-size:.95rem}
+      .install-note{
+        margin-top:20px;background:var(--bg-soft);border-radius:var(--radius);padding:20px 24px;
+        display:flex;gap:14px;align-items:flex-start;font-size:.97rem;color:var(--ink-soft);
+      }
+      .install-note svg{flex:none;color:var(--gold);margin-top:3px}
+      .step.wait{border:1.5px solid var(--gold-bright);background:var(--gold-soft)}
+      [data-theme="dark"] .step.wait{background:rgba(196,154,43,.08)}
+
+      /* ---------- Safety declaration ---------- */
+      .declare{
+        background:var(--green-deep);color:#eef7f0;border:1px solid rgba(196,154,43,.5);
+        border-radius:22px;padding:40px 38px;box-shadow:var(--shadow);
+      }
+      @media (max-width:620px){ .declare{padding:28px 22px} }
+      .declare .tag{color:#e9c95c}
+      .declare h2{font-size:clamp(1.55rem,3.2vw,2.2rem);letter-spacing:-.01em;margin-bottom:12px}
+      .declare .d-intro{color:#cfe0d4;font-size:1.03rem;max-width:44rem;margin-bottom:24px}
+      .declare ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;max-width:46rem}
+      .declare li{display:flex;gap:12px;font-size:1rem;color:#e6f2e9}
+      .declare li svg{flex:none;margin-top:4px;color:#7fe6ab}
+      .declare .d-close{
+        margin-top:24px;background:rgba(233,201,92,.09);border:1px solid rgba(196,154,43,.35);
+        border-radius:14px;padding:16px 18px;font-size:.97rem;color:#dceadf;max-width:46rem;
+      }
+      .declare .sign{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:.88rem;color:#9db8a6}
+      .declare .sign b{display:inline;font-size:.88rem;font-weight:600;color:#b9d2c0}
+      .declare .sign span{font-size:.88rem;color:#9db8a6}
+
+      /* ---------- Roadmap ---------- */
+      .road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      @media (max-width:820px){ .road{grid-template-columns:1fr} }
+      .phase{border-radius:var(--radius);padding:26px;border:1px solid var(--line);background:var(--surface)}
+      .phase .st{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:11px;display:inline-block;border-radius:999px;padding:4px 12px}
+      .st.done{background:rgba(47,158,110,.14);color:var(--green-bright)}
+      .st.now{background:var(--gold-soft);color:var(--gold)}
+      [data-theme="dark"] .st.now{color:var(--gold-bright)}
+      .st.later{background:var(--bg-soft);color:var(--muted)}
+      .phase h3{font-size:1.1rem;margin-bottom:8px}
+      .phase p{color:var(--muted);font-size:.96rem}
+
+      /* ---------- Languages ---------- */
+      .langs{display:flex;flex-wrap:wrap;gap:11px}
+      .lang-chip{
+        border:1px solid var(--line);background:var(--surface);border-radius:999px;
+        padding:11px 20px;font-weight:700;font-size:1rem;display:inline-flex;gap:9px;align-items:center;min-height:48px;
+      }
+      .lang-chip span{color:var(--muted);font-weight:600;font-size:.85rem}
+
+      /* ---------- FAQ ---------- */
+      .faq-list{max-width:820px;display:flex;flex-direction:column;gap:12px}
+      details.faq{
+        background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 22px;
+      }
+      details.faq summary{
+        cursor:pointer;font-weight:700;font-size:1.03rem;padding:15px 0;list-style:none;
+        display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;
+      }
+      details.faq summary::-webkit-details-marker{display:none}
+      details.faq summary .chev{flex:none;color:var(--gold);transition:transform .25s}
+      details.faq[open ] summary .chev{transform:rotate(180deg)}
+      details.faq p{color:var(--muted);padding:0 0 18px;font-size:.98rem}
+
+      /* ---------- Final CTA / footer ---------- */
+      .final{background:var(--hero-bg);color:var(--hero-ink);text-align:center}
+      .final h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+      .final p{color:var(--hero-muted);max-width:36rem;margin:0 auto 30px}
+      footer{border-top:1px solid var(--line);padding:34px 0 44px;background:var(--bg)}
+      .foot-in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+      footer p{color:var(--muted);font-size:.9rem}
+
+      .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+      .reveal.in{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .reveal{opacity:1;transform:none;transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="Youth Protection — home">
+          <span class="mark" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#e9c95c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg>
+          </span>
+          <span>Youth Protection<small data-i18n="brand_sub">Youth Protection App</small></span>
+        </a>
+        <nav class="links" aria-label="Main">
+          <a href="#features" data-i18n="nav_features">ফিচার</a>
+          <a href="#journey" data-i18n="nav_journey">আয়রন উইল যাত্রা</a>
+          <a href="#transparency" data-i18n="nav_trans">স্বচ্ছতা</a>
+          <a href="#safety" data-i18n="nav_safety">নিরাপত্তা</a>
+          <a href="#developer" data-i18n="nav_dev">ডেভেলপার</a>
+          <a href="#install" data-i18n="nav_install">ইনস্টল</a>
+          <a href="#faq" data-i18n="nav_faq">জিজ্ঞাসা</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark / light theme">
+            <svg id="themeIconSun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg id="themeIconMoon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <a class="btn btn-gold btn-nav" href="https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk" data-i18n="nav_download">APK ডাউনলোড করুন</a>
+          <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg id="menuIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg id="menuIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+        <div class="mm-head" data-i18n="menu_head">মেনু</div>
+        <a href="#features"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span><span class="mm-label" data-i18n="nav_features">ফিচার</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="#journey"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg></span><span class="mm-label" data-i18n="nav_journey">আয়রন উইল যাত্রা</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="#transparency"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="mm-label" data-i18n="nav_trans">স্বচ্ছতা</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="#safety"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></span><span class="mm-label" data-i18n="nav_safety">নিরাপত্তা</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="#developer"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><span class="mm-label" data-i18n="nav_dev">ডেভেলপার</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="#install"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg></span><span class="mm-label" data-i18n="nav_install">ইনস্টল</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <a href="#faq"><span class="mm-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V13"/><path d="M12 16.8v.4"/></svg></span><span class="mm-label" data-i18n="nav_faq">জিজ্ঞাসা</span><svg class="mm-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+        <div class="mm-foot">
+          <a class="btn btn-gold mm-cta" href="https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg><span data-i18n="nav_download">APK ডাউনলোড করুন</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="wrap hero-in">
+        <div>
+          <span class="hero-badge"><span class="dot"></span><span data-i18n="hero_badge">সম্পূর্ণ ফ্রি • কোনো বিজ্ঞাপন নেই • সবার জন্য</span></span>
+          <h1 data-i18n-html="hero_h1">খারাপ সাইট থেকে <span class="gold">স্থায়ী মুক্তি</span> — এক ট্যাপেই।</h1>
+          <p class="lede" data-i18n="hero_lede">Youth Protection একবার চালু করলে Private DNS-এর মাধ্যমে adult সাইট বন্ধ হয়ে যায় — আর বন্ধ করতে হলে পাস করতে হয় কঠিন Unlock Exam। সঙ্গে প্রতিদিনের ধর্মীয় অনুপ্রেরণা আর প্রতিটি পরিষ্কার দিনের জন্য rank আর সম্মান।</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
+              <span data-i18n="cta_download">APK ডাউনলোড করুন</span>
+            </a>
+            <a class="btn btn-ghost" href="#features" data-i18n="cta_how">কীভাবে কাজ করে দেখুন</a>
+            <span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.4</span>
+          </div>
+          <p class="soon-note" data-i18n-html="hero_soon">Android APK • <b>v0.6.4</b> — এখনই ডাউনলোড করুন</p>
+          <div class="trust-row">
+            <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="chip_free">১০০% ফ্রি, চিরদিন</span></span>
+            <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="chip_ads">কোনো বিজ্ঞাপন নেই</span></span>
+            <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="chip_track">কোনো tracking নেই</span></span>
+            <span class="trust-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="chip_lang">৫টি ভাষা</span></span>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <button class="phone-arrow prev" id="prevSlide" type="button" aria-label="Previous screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="phone-arrow next" id="nextSlide" type="button" aria-label="Next screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="p-status"><span>9:41</span><span>4G&nbsp;&nbsp;▰▰▰▱&nbsp;&nbsp;82%</span></div>
+              <div class="p-viewport">
+                <div class="p-track" id="slideTrack">
+              <!-- 1 · HOME (Design 4) -->
+              <div class="p-slide">
+                <div class="d4-greet">
+                  <div>
+                    <span class="hi" data-i18n="d4_greet">আসসালামু আলাইকুম</span>
+                    <b class="serif" data-i18n="d4_name">সাইদুল মোস্তফা</b>
+                    <span class="date" data-i18n="d4_date">সোমবার, ৩০ নভেম্বর ২০২৬</span>
+                  </div>
+                  <span class="d4-avatar" aria-hidden="true">S</span>
+                </div>
+                <div class="d4-card d4-ring-card">
+                  <div class="d4-ring-wrap">
+                    <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Streak ring">
+                      <defs>
+                        <linearGradient id="goldArc" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#f0d47a"/><stop offset="55%" stop-color="#d9b23c"/><stop offset="100%" stop-color="#9a7414"/>
+                        </linearGradient>
+                      </defs>
+                      <circle cx="75" cy="75" r="64" fill="none" stroke="#223829" stroke-width="9"/>
+                      <circle cx="75" cy="75" r="64" fill="none" stroke="url(#goldArc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="118" transform="rotate(-90 75 75)"/>
+                      <circle cx="130.6" cy="40.5" r="6" fill="#f0d47a" style="filter:drop-shadow(0 0 6px #e9c95c)"/>
+                    </svg>
+                    <div class="d4-ring-num"><b>3</b><span data-i18n="p_days">দিন পরিষ্কার</span></div>
+                  </div>
+                  <div class="p-timer" id="streakTimer">03 : 07 : 14 : 06</div>
+                  <span class="d4-pill"><span data-i18n="d4_rank_pill">র‍্যাংক: রিক্রুট • ১/১৩</span></span>
+                  <span class="d4-on"><i></i><span data-i18n="d4_prot_on">সুরক্ষা চালু</span></span>
+                </div>
+                <div class="d4-card">
+                  <p class="d4-sec"><span data-i18n="d4_prayer_h">আজকের নামাজ</span><b data-i18n="d4_prayer_v">৪/৫ ওয়াক্ত</b></p>
+                  <div class="d4-prayers">
+                    <span class="d4-prayer done"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="d4_fajr">ফজর</span></span>
+                    <span class="d4-prayer done"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="d4_dhuhr">যোহর</span></span>
+                    <span class="d4-prayer done"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="d4_asr">আসর</span></span>
+                    <span class="d4-prayer done"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></i><span data-i18n="d4_maghrib">মাগরিব</span></span>
+                    <span class="d4-prayer"><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/></svg></i><span data-i18n="d4_isha">এশা</span></span>
+                  </div>
+                </div>
+                <div class="d4-card">
+                  <span class="d4-verse-mini"><b data-i18n="mo_verse_h">আজকের আয়াত</b><span data-i18n="mo_verse">“নিশ্চয়ই কষ্টের সঙ্গেই স্বস্তি রয়েছে।”</span> <span style="color:#9db8a6;font-size:.72rem" data-i18n="mo_verse_ref">সূরা আশ-শারহ — ৯৪:৬</span></span>
+                </div>
+              </div>
+              <!-- 2 · PROTECTION (Design 4) -->
+              <div class="p-slide">
+                <h3 class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="pr_title">সুরক্ষা</h3>
+                <div class="p-on"><span class="dot"></span><span data-i18n="pr_status">সুরক্ষা চালু — DNS filtering সক্রিয়</span></div>
+                <div class="d4-card">
+                  <div style="display:flex;align-items:center;gap:11px">
+                    <span class="p-tg-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
+                    <div style="flex:1"><b style="font-size:.95rem;display:block" data-i18n="pr_title">সুরক্ষা</b><span style="font-size:.74rem;color:#9db8a6;display:block" data-i18n="pr_toggle_sub">এক ট্যাপে ON — সবসময় পাহারায়</span></div>
+                    <span class="p-switch"><i></i></span>
+                  </div>
+                  <p class="d4-sec" style="margin:14px 0 7px"><span data-i18n="d4_level_h">সুরক্ষার মাত্রা</span></p>
+                  <div class="d4-chips">
+                    <span class="d4-chip" data-i18n="d4_lv1">হালকা</span>
+                    <span class="d4-chip on" data-i18n="d4_lv2">মাঝারি</span>
+                    <span class="d4-chip" data-i18n="d4_lv3">শক্ত</span>
+                  </div>
+                </div>
+                <div class="d4-card">
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg></span><b data-i18n="pr_adult">Adult সাইট</b><span class="v" data-i18n="pr_adult_v">বন্ধ • হাজারো domain</span></div>
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg></span><b data-i18n="pr_gamb">Gambling সাইট</b><span class="v up" data-i18n="pr_gamb_v">আসছে • Upcoming</span></div>
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b data-i18n="pr_custom">নিজের blocklist</b><span class="v up" data-i18n="pr_custom_v">আসছে • Upcoming</span></div>
+                </div>
+                <div class="p-exam">
+                  <span class="p-row-ic gold"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span>
+                  <div><b data-i18n="pr_exam_h">বন্ধ করতে Unlock Exam</b><p data-i18n="pr_exam_p">১০টি কঠিন প্রশ্নে অন্তত ৮টি সঠিক (৮/১০) — আবেগের মুহূর্তের সিদ্ধান্তে নয়।</p></div>
+                </div>
+              </div>
+              <!-- 3 · JOURNEY (Design 4) -->
+              <div class="p-slide">
+                <h3 class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="tab_journey">যাত্রা</h3>
+                <div class="d4-tiles">
+                  <div class="d4-tile"><b>3</b><span data-i18n="d4_tile_streak">ধারাবাহিকতা (দিন)</span></div>
+                  <div class="d4-tile"><b>3</b><span data-i18n="d4_tile_total">মোট পরিষ্কার দিন</span></div>
+                  <div class="d4-tile"><b>1/13</b><span data-i18n="d4_tile_rank">র‍্যাংক</span></div>
+                </div>
+                <div class="d4-card">
+                  <p class="d4-sec"><span data-i18n="jn_up_h">সামনের rankগুলো</span></p>
+                  <div class="d4-rung now"><span class="n">1</span><b data-i18n="d4_r_recruit">রিক্রুট</b><span data-i18n="d4_current">বর্তমান</span></div>
+                  <div class="d4-rung lock"><span class="n">2</span><b data-i18n="d4_r_cadet">ক্যাডেট</b><span>Day 1</span></div>
+                  <div class="d4-rung lock"><span class="n">3</span><b data-i18n="d4_r_private">প্রাইভেট</b><span>Day 3</span></div>
+                  <div class="d4-rung lock"><span class="n">4</span><b data-i18n="d4_r_corporal">কর্পোরাল</b><span>Day 5</span></div>
+                  <div class="d4-rung lock"><span class="n">5</span><b data-i18n="d4_r_sergeant">সার্জেন্ট</b><span>Day 7</span></div>
+                  <div class="d4-rung lock"><span class="n">6</span><b data-i18n="d4_r_knight">নাইট</b><span>Day 14</span></div>
+                </div>
+                <div class="d4-card">
+                  <p class="d4-sec"><span data-i18n="jn_badges_h">Milestone badge</span></p>
+                  <div class="p-badges">
+                    <div class="p-badge got"><span class="bd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Day 1</div>
+                    <div class="p-badge"><span class="bd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Day 7</div>
+                    <div class="p-badge"><span class="bd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Day 30</div>
+                  </div>
+                </div>
+              </div>
+              <!-- 4 · MOTIVATION (Design 4) -->
+              <div class="p-slide">
+                <h3 class="serif" style="font-size:1.18rem;padding:2px 2px 0" data-i18n="tab_mot">অনুপ্রেরণা</h3>
+                <div class="d4-card">
+                  <p class="d4-sec"><span data-i18n="mo_verse_h">আজকের আয়াত</span></p>
+                  <span class="d4-arabic" lang="ar" dir="rtl">إِنَّ مَعَ الْعُسْرِ يُسْرًا</span>
+                  <span class="p-quote" data-i18n="mo_verse">“নিশ্চয়ই কষ্টের সঙ্গেই স্বস্তি রয়েছে।”</span>
+                  <span class="p-ref" data-i18n="mo_verse_ref">সূরা আশ-শারহ — ৯৪:৬</span>
+                </div>
+                <div class="d4-chips" role="list" aria-label="Motivation themes">
+                  <span class="d4-chip on" data-i18n="d4_th1">ধৈর্য</span>
+                  <span class="d4-chip" data-i18n="d4_th2">তওবা</span>
+                  <span class="d4-chip" data-i18n="d4_th3">আশা</span>
+                  <span class="d4-chip" data-i18n="d4_th4">কৃতজ্ঞতা</span>
+                  <span class="d4-chip" data-i18n="d4_th5">সংযম</span>
+                </div>
+                <div class="d4-card">
+                  <p class="d4-sec"><span data-i18n="d4_dua_h">আজকের দোয়া</span></p>
+                  <span class="d4-verse-mini" data-i18n="d4_dua">“হে আল্লাহ, আমার অন্তরকে তোমার আনুগত্যে স্থির রাখো।”</span>
+                </div>
+                <div class="d4-card">
+                  <span class="d4-verse-mini"><b data-i18n="mo_hadith_h">আজকের হাদিস</b><span data-i18n="mo_hadith">“প্রকৃত শক্তিশালী সেই, যে রাগের মুহূর্তে নিজেকে নিয়ন্ত্রণ করতে পারে।”</span> <span style="color:#9db8a6;font-size:.72rem" data-i18n="mo_hadith_ref">সহীহ বুখারী ও মুসলিম</span></span>
+                </div>
+              </div>
+              <!-- 5 · PROFILE (Design 4) -->
+              <div class="p-slide">
+                <div class="d4-card" style="display:flex;align-items:center;gap:13px">
+                  <span class="d4-avatar lg" aria-hidden="true">S</span>
+                  <div>
+                    <b class="serif" style="font-size:1.05rem;display:block" data-i18n="d4_name">সাইদুল মোস্তফা</b>
+                    <span style="font-size:.74rem;color:#9db8a6" data-i18n="d4_pf_sub">রিক্রুট • ৩য় দিন</span>
+                  </div>
+                </div>
+                <div class="d4-card">
+                  <p class="d4-sec"><span data-i18n="d4_ach_h">অর্জন</span></p>
+                  <div class="d4-tiles" style="grid-template-columns:1fr 1fr 1fr">
+                    <div class="d4-tile" style="box-shadow:none"><b>3</b><span data-i18n="d4_ach_streak">Streak (দিন)</span></div>
+                    <div class="d4-tile" style="box-shadow:none"><b style="font-size:.82rem;padding-top:4px" data-i18n="d4_r_recruit">রিক্রুট</b><span data-i18n="d4_tile_rank">র‍্যাংক</span></div>
+                    <div class="d4-tile" style="box-shadow:none"><b>80%</b><span data-i18n="d4_ach_prayer">নামাজ</span></div>
+                  </div>
+                </div>
+                <div class="d4-card">
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><b data-i18n="st_lang">ভাষা</b><span class="v" data-i18n="st_lang_v">বাংলা</span></div>
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><b data-i18n="st_theme">থিম</b><span class="v">Dark</span></div>
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span><b data-i18n="st_notif">Notification</b><span class="v" data-i18n="st_notif_v">প্রতিদিনের অনুপ্রেরণা</span></div>
+                  <div class="d4-row"><span class="p-row-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5V8"/></svg></span><b data-i18n="st_about">সম্পর্কে</b><span class="v">Youth Protection</span></div>
+                </div>
+                <div class="p-on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-i18n="pf_save">Streak ও profile ফোনেই save থাকে</span></div>
+              </div>
+                </div>
+              </div>
+<div class="p-tabs" role="tablist" aria-label="App screens">
+                <button type="button" class="on" data-slide="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span data-i18n="tab_home">হোম</span></button>
+                <button type="button" data-slide="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/></svg><span data-i18n="tab_prot">সুরক্ষা</span></button>
+                <button type="button" data-slide="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg><span data-i18n="tab_journey">যাত্রা</span></button>
+                <button type="button" data-slide="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.1 4.5 2.6C12 6.1 13.5 5 15.5 5 19 5 21 8.5 20.5 12c-1 4.4-8.5 9-8.5 9z"/></svg><span data-i18n="tab_mot">অনুপ্রেরণা</span></button>
+                <button type="button" data-slide="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab_profile">প্রোফাইল</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="show-ctl">
+            <p class="show-cap"><span data-i18n="cap_h">Install করার আগেই app-এর ভেতরটা দেখুন —</span> <b id="slideName">হোম</b></p>
+            <div class="show-dots">
+              <button class="show-dot on" type="button" aria-label="Home screen"><i></i></button>
+              <button class="show-dot" type="button" aria-label="Protection screen"><i></i></button>
+              <button class="show-dot" type="button" aria-label="Journey screen"><i></i></button>
+              <button class="show-dot" type="button" aria-label="Motivation screen"><i></i></button>
+              <button class="show-dot" type="button" aria-label="Profile screen"><i></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FACTS ================= -->
+    <section class="facts" aria-label="App facts">
+      <div class="wrap facts-in">
+        <div class="fact"><b>৳0</b><span data-i18n="fact_price">চিরদিন ফ্রি — কোনো premium lock নেই</span></div>
+        <div class="fact"><b>0</b><span data-i18n="fact_ads">বিজ্ঞাপন ও tracker</span></div>
+        <div class="fact"><b>13</b><span data-i18n="fact_ranks">Iron Will rank — Recruit থেকে Iron Legend</span></div>
+        <div class="fact"><b>5</b><span data-i18n="fact_langs">ভাষা — বাংলা, English, العربية, اردو, हिन्दी</span></div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="sec" id="features">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="feat_tag">ফিচারসমূহ</span>
+          <h2 data-i18n="feat_h2">শুরু করা সহজ — ছেড়ে দেওয়া কঠিন।</h2>
+          <p data-i18n="feat_p">প্রতিটি ফিচার একটাই লক্ষ্যে বানানো: খারাপ প্রভাব থেকে দূরে থাকা যেন হয় সবচেয়ে সহজ পছন্দ, আর ফিরে যাওয়া হয় সবচেয়ে কঠিন।</p>
+        </div>
+        <div class="feat-group-label reveal">
+          <h3 data-i18n="feat_live_h">এখন app-এ আছে</h3>
+          <span class="line"></span>
+        </div>
+        <div class="feat-grid">
+          <article class="feat reveal">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
+            <h3 data-i18n="f1_h">এক ট্যাপে Protection</h3>
+            <p data-i18n="f1_p">একবার ON করলেই Private DNS-এর মাধ্যমে হাজারো adult সাইট নেটওয়ার্ক স্তরে বন্ধ। ব্রাউজার যেটাই হোক, সাইটগুলো আর খুলবে না।</p>
+            <span class="pill" data-i18n="f1_pill">Adult block • Private DNS</span>
+          </article>
+          <article class="feat reveal">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg></span>
+            <h3 data-i18n="f2_h">Unlock Exam — বন্ধ করা সহজ নয়</h3>
+            <p data-i18n="f2_p">Protection বন্ধ করতে হলে ১০টি কঠিন প্রশ্নের পরীক্ষায় অন্তত ৮টি সঠিক (৮/১০) উত্তর দিতে হবে। আবেগের মুহূর্তে হঠাৎ সিদ্ধান্ত নেওয়ার পথটাই বন্ধ। একবার পাস করতে না পারলে আবার চেষ্টা করার আগে ১ ঘণ্টা অপেক্ষা করতে হয়।</p>
+            <span class="pill" data-i18n="f2_pill">১০ প্রশ্ন • ৮/১০ পাস</span>
+          </article>
+          <article class="feat reveal">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.1 4.5 2.6C12 6.1 13.5 5 15.5 5 19 5 21 8.5 20.5 12c-1 4.4-8.5 9-8.5 9z"/></svg></span>
+            <h3 data-i18n="f4_h">প্রতিদিনের অনুপ্রেরণা</h3>
+            <p data-i18n="f4_p">প্রতিদিন কুরআনের আয়াত ও হাদিসের বাণী — দুর্বল মুহূর্তে মনোবল ফিরিয়ে আনার জন্য, নিজের ভাষায়।</p>
+            <span class="pill" data-i18n="f4_pill">আয়াত • হাদিস • প্রতিদিন</span>
+          </article>
+          <article class="feat reveal">
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+            <h3 data-i18n="f6_h">Profile ও নিজের ইতিহাস</h3>
+            <p data-i18n="f6_p">কোনো sign-in ছাড়াই — নিজের streak, rank, badge আর পুরো যাত্রার ইতিহাস ফোনেই থাকে, এক premium dashboard-এ, নিজের profile ছবিসহ। সবকিছু শুধু তোমার ফোনেই save থাকে।</p>
+            <span class="pill" data-i18n="f6_pill">Streak • Rank • History</span>
+          </article>
+        </div>
+        <div class="feat-group-label upcoming reveal">
+          <h3 data-i18n="feat_up_h">আসছে — Upcoming</h3>
+          <span class="line"></span>
+        </div>
+        <p class="feat-group-note reveal" data-i18n="feat_up_p">নিচের ফিচারগুলো এখনো app-এ নেই — ভবিষ্যতে আসবে, ইনশাআল্লাহ।</p>
+        <div class="feat-grid">
+          <article class="feat upcoming reveal">
+            <span class="up-tag" data-i18n="up_tag">আসছে • Upcoming</span>
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+            <h3 data-i18n="f7_h">জুয়া সাইট ব্লক</h3>
+            <p data-i18n="f7_p">এই ফিচারটি এখনো app-এ নেই। ভবিষ্যতে জুয়া (gambling) সাইটও একইভাবে বন্ধ করার পরিকল্পনা রয়েছে — আসবে ইনশাআল্লাহ।</p>
+            <span class="pill" data-i18n="f7_pill">Gambling block • আসছে</span>
+          </article>
+          <article class="feat upcoming reveal">
+            <span class="up-tag" data-i18n="up_tag">আসছে • Upcoming</span>
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/><path d="M18 15l4 4m0-4l-4 4" transform="translate(-1.5 -1.5) scale(.9)"/></svg></span>
+            <h3 data-i18n="f5_h">নিজের Blocklist</h3>
+            <p data-i18n="f5_p">এই ফিচারটি এখনো app-এ নেই। ভবিষ্যতে নিজের দুর্বলতার জায়গা নিজেই চিনে যেকোনো সাইট নিজে যোগ করে স্থায়ীভাবে বন্ধ করা যাবে — আসবে ইনশাআল্লাহ।</p>
+            <span class="pill" data-i18n="f5_pill">Custom block • আসছে</span>
+          </article>
+          <article class="feat upcoming reveal">
+            <span class="up-tag" data-i18n="up_tag">আসছে • Upcoming</span>
+            <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v5h-5"/></svg></span>
+            <h3 data-i18n="f8_h">অ্যাকাউন্ট ও ব্যাকআপ</h3>
+            <p data-i18n="f8_p">এখন app-এ কোনো sign-in বা অ্যাকাউন্ট নেই — সবকিছু শুধু ফোনেই থাকে। ভবিষ্যতে sign-in ও backup/sync সুবিধা আসতে পারে — ইনশাআল্লাহ।</p>
+            <span class="pill" data-i18n="f8_pill">Sign-in • Backup • আসছে</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="sec journey" id="journey">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="j_tag">Iron Will Journey</span>
+          <h2 data-i18n="j_h2">প্রতিটি পরিষ্কার দিন — একটি করে rank।</h2>
+          <p data-i18n="j_p">শুধু সংখ্যা নয়, পরিচয়। যত দিন ধরে তুমি খারাপ সাইট থেকে দূরে, তত উঁচু তোমার rank — Recruit থেকে শুরু করে Iron Legend পর্যন্ত ১৩টি ধাপ।</p>
+        </div>
+        <div class="journey-grid">
+          <div class="reveal">
+            <div class="ladder" aria-label="Rank ladder">
+              <div class="rung done"><span class="n">✓</span><b>Recruit</b><span data-i18n="d0">Day 0 — শুরু</span></div>
+              <div class="rung done"><span class="n">✓</span><b>Cadet</b><span>Day 1</span></div>
+              <div class="rung done"><span class="n">✓</span><b>Private</b><span>Day 3</span></div>
+              <div class="rung done"><span class="n">✓</span><b>Corporal</b><span>Day 5</span></div>
+              <div class="rung done"><span class="n">✓</span><b>Sergeant</b><span>Day 7</span></div>
+              <div class="rung done"><span class="n">✓</span><b>Master Sergeant</b><span>Day 10</span></div>
+              <div class="rung done"><span class="n">✓</span><b>Knight</b><span>Day 14</span></div>
+              <div class="rung now"><span class="n">8</span><b>Knight-Lieutenant</b><span>Day 21</span></div>
+              <div class="rung"><span class="n">9</span><b>Knight-Captain</b><span>Day 30</span></div>
+              <div class="rung"><span class="n">10</span><b>Knight-Champion</b><span>Day 60</span></div>
+              <div class="rung"><span class="n">11</span><b>Champion of the Light</b><span>Day 90</span></div>
+              <div class="rung"><span class="n">12</span><b>Guardian of the Light</b><span>Day 180</span></div>
+              <div class="rung"><span class="n">13</span><b>Iron Legend</b><span>Day 365</span></div>
+            </div>
+            <div class="share-card">
+              <h3 data-i18n="share_h">নিজের rank, সবার সামনে গর্বের সঙ্গে</h3>
+              <p data-i18n="share_p">প্রতিটি milestone-এ তৈরি হয় সুন্দর achievement card — WhatsApp, Facebook, Telegram, X-এ share করো, অথবা PNG card download করে যেকোনো জায়গায় post করো। তোমার যাত্রাই আরেকজনের অনুপ্রেরণা।</p>
+            </div>
+          </div>
+          <div class="journey-points reveal">
+            <div class="jpoint">
+              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 0c0-1-.5-2-.5-2s3 1.5 3 4.5A5.5 5.5 0 0 1 12 18.5 5.5 5.5 0 0 1 6.5 13C6.5 7.5 11 6 12 2z"/><path d="M9.5 22h5"/></svg></span>
+              <div>
+                <h3 data-i18n="jp1_h">Live streak counter</h3>
+                <p data-i18n="jp1_p">সোনালি ring-এর ভেতরে পরিষ্কার দিনের সংখ্যা, নিচে প্রতি সেকেন্ডে বাড়তে থাকা ঘড়ি — দিন : ঘণ্টা : মিনিট : সেকেন্ড। অগ্রগতি চোখের সামনে বাড়তে দেখাই সবচেয়ে বড় পুরস্কার।</p>
+              </div>
+            </div>
+            <div class="jpoint">
+              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/></svg></span>
+              <div>
+                <h3 data-i18n="jp2_h">প্রতিটি rank-এ নিজস্ব সম্মান</h3>
+                <p data-i18n="jp2_p">প্রতিটি ধাপে আলাদা সম্মানের বার্তা আর milestone badge — আর পরের rank পর্যন্ত countdown সবসময় টান ধরে রাখে। Rank-up-এর মুহূর্তে আসে উদ্‌যাপন আর "Master Your Nafs" card, আর প্রতিটি rank-এ rank tag আরও premium হয়ে ওঠে। Nafs-এর art card-টি এখন Journey screen-এ স্থায়ীভাবে থাকে।</p>
+              </div>
+            </div>
+            <div class="jpoint">
+              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span>
+              <div>
+                <h3 data-i18n="jp3_h">পিছলে গেলে শাস্তি নয় — মর্যাদা</h3>
+                <p data-i18n="jp3_p">কখনো হেরে গেলে streak আবার শুরু হয়, কিন্তু পুরনো ইতিহাস মুছে যায় না। মানুষ ফিরে আসে লজ্জায় নয় — সম্মানে।</p>
+              </div>
+            </div>
+            <div class="jpoint">
+              <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span>
+              <div>
+                <h3 data-i18n="jp4_h">৫ ভাষায় নিজের যাত্রা</h3>
+                <p data-i18n="jp4_p">বাংলা, English, العربية, اردو ও हिन्दी — Arabic ও Urdu-তে পুরো interface ডান-থেকে-বাম হয়ে যায়। Dark, Light ও Auto — তিন theme-ই আছে।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRANSPARENCY ================= -->
+    <section class="sec" id="transparency">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="t_tag">স্বচ্ছতা</span>
+          <h2 data-i18n="t_h2">কোন access কেন — সব খোলামেলা।</h2>
+          <p data-i18n="t_p">বিশ্বাস অন্ধভাবে নয়, জেনে-বুঝে। App তোমার device থেকে কী নেয়, কেন নেয়, আর কী কখনোই নেয় না — install করার আগেই জেনে নাও।</p>
+        </div>
+        <div class="trans-grid">
+          <div class="trans-card reveal">
+            <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ok-ic"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg><span data-i18n="t_take_h">যা access নেওয়া হয় — আর কেন</span></h3>
+            <ul>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="ok-ic"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n-html="t_take_1"><b>Private DNS setting (CleanBrowsing)</b> — খারাপ সাইট block হয় শুধু তোমার ফোনের নিজের Private DNS setting-এর মাধ্যমে। App তোমার browsing দেখে না, পড়ে না, রাখেও না।</p></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="ok-ic"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n-html="t_take_2"><b>নিজে বেছে দেওয়া ছবি</b> — profile picture-এর জন্য শুধু সেই ছবিটাই, যেটা তুমি নিজে gallery থেকে বেছে দাও। Photo library ঘাঁটা হয় না।</p></li>
+            </ul>
+          </div>
+          <div class="trans-card reveal">
+            <h3><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="no-ic"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><span data-i18n="t_never_h">যা কখনোই করা হয় না</span></h3>
+            <ul>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="no-ic"><path d="M5 5l14 14M19 5L5 19"/></svg><p data-i18n="t_never_1">কোনো বিজ্ঞাপন নেই, কোনো ad-network নেই — তাই বিজ্ঞাপনের জন্য tracking-ও নেই।</p></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="no-ic"><path d="M5 5l14 14M19 5L5 19"/></svg><p data-i18n="t_never_2">তোমার browsing history, location, contacts বা message কখনো সংগ্রহ বা বিক্রি করা হয় না।</p></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="no-ic"><path d="M5 5l14 14M19 5L5 19"/></svg><p data-i18n="t_never_3">কোনো লুকানো খরচ নেই — কোনো feature-ই paywall-এর পেছনে বন্দি নয়।</p></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" class="no-ic"><path d="M5 5l14 14M19 5L5 19"/></svg><p data-i18n="t_never_4">আসল bKash, bank বা Facebook কখনো OTP/PIN চায় না — app-ও কখনো চাইবে না।</p></li>
+            </ul>
+          </div>
+        </div>
+        <div class="honest reveal">
+          <h3 data-i18n="honest_h">সৎ সীমাটাও পরিষ্কার</h3>
+          <p data-i18n="honest_p">কোনো app-ই গ্যারান্টি দিতে পারে না যে তথ্য কখনোই leak হবে না — যে দেয়, সে মিথ্যা বলে। আমাদের প্রতিশ্রুতি: পরিচিত বিপদগুলো আটকে ঝুঁকি অনেক কমিয়ে দেওয়া। আর ফোন factory reset করলে যেকোনো app-এর সুরক্ষাই মুছে যায় — এই সীমাটাও আমরা লুকাই না। Block হয় শুধু ক্ষতিকর domain-এ; banking, পড়াশোনা, অফিস, map ও জরুরি সেবা সবসময় স্বাভাবিকভাবে চলবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEVELOPER ================= -->
+    <section class="sec" id="developer" style="background:var(--bg-soft)">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="dev_tag">Developer-এর কথা</span>
+          <h2 data-i18n="dev_h2">কে বানাল এই app — আর কেন?</h2>
+          <p data-i18n="dev_p">কোনো কোম্পানি নয়, কোনো বিনিয়োগকারী নয়। এটা আমার স্বপ্ন — যুবসমাজকে বাঁচানোর।</p>
+        </div>
+        <div class="trans-grid">
+          <div class="trans-card reveal">
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+              <img src="data:image/jpeg;base64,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" alt="Saidul Mostafa Chowdhury" width="168" height="158" style="width:72px;height:72px;flex:none;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold-bright);background:var(--surface-2)" />
+              <div>
+                <h3 style="margin:0;font-size:1.25rem" class="en">Saidul Mostafa Chowdhury</h3>
+                <p style="color:var(--muted);font-size:.93rem" data-i18n="dev_role">Founder ও Developer, Youth Protection</p>
+              </div>
+            </div>
+            <p style="color:var(--ink-soft);font-size:.99rem;margin-bottom:13px" data-i18n="dev_story_1">পেশায় আমি একজন English-এর শিক্ষক — প্রতিদিন চোখের সামনে দেখি, কীভাবে adult কনটেন্ট আর online gambling নীরবে একটা প্রজন্মের মনোযোগ, চরিত্র আর ভবিষ্যৎ কেড়ে নিচ্ছে। আমি বুঝেছি, শুধু উপদেশে কাজ হয় না — দরকার এমন একটা হাতিয়ার, যা প্রলোভনের মুহূর্তে সত্যিকারের বাধা হয়ে দাঁড়ায়।</p>
+            <p style="color:var(--ink-soft);font-size:.99rem" data-i18n="dev_story_2">সেই ভাবনা থেকেই আমি Youth Protection বানিয়েছি: এক ট্যাপে সুরক্ষা, বন্ধ করতে কঠিন পরীক্ষা, প্রতিদিনের ধর্মীয় অনুপ্রেরণা, আর প্রতিটি পরিষ্কার দিনের জন্য সম্মানের rank। আমার বিশ্বাস — প্রযুক্তি যদি যুবকদের ধ্বংসের পথে টানতে পারে, সেই প্রযুক্তিই পারে তাদের রক্ষা করতে।</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div class="trans-card reveal" style="flex:1">
+              <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ok-ic"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span data-i18n="mission_h">Mission — আমার লক্ষ্য</span></h3>
+              <p style="color:var(--ink-soft);font-size:.98rem" data-i18n="mission_p">আমার লক্ষ্য প্রতিটি যুবকের হাতে এমন একটি ফ্রি সুরক্ষা-ঢাল তুলে দেওয়া, যা adult কনটেন্টের ক্ষতি থেকে তাকে দূরে রাখে — কোনো খরচ, কোনো বিজ্ঞাপন, কোনো গোপন শর্ত ছাড়াই।</p>
+            </div>
+            <div class="trans-card reveal" style="flex:1">
+              <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ok-ic"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="vision_h">Vision — আমার স্বপ্ন</span></h3>
+              <p style="color:var(--ink-soft);font-size:.98rem" data-i18n="vision_p">আমি এমন এক প্রজন্মের স্বপ্ন দেখি, যারা নিজের ভাষায়, নিজের বিশ্বাসের শক্তিতে, ডিজিটাল প্রলোভনের বিরুদ্ধে গর্বের সঙ্গে দাঁড়াতে পারে — যেখানে পরিষ্কার থাকাটা লজ্জার নয়, সম্মানের পরিচয়।</p>
+            </div>
+            <div class="trans-card reveal" style="flex:1">
+              <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ok-ic"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg><span data-i18n="goal_h">Goal — আমার প্রতিশ্রুতি</span></h3>
+              <p style="color:var(--ink-soft);font-size:.98rem" data-i18n="goal_p">আমার প্রতিশ্রুতি: এই app-কে আমি বিশ্বের সবার জন্য চিরদিন সম্পূর্ণ ফ্রি রাখব, পূর্ণ স্বচ্ছতা বজায় রাখব — কোন access কেন নেওয়া হয় তা সবসময় খোলামেলা বলব — এবং কখনো বিজ্ঞাপন বা user-এর তথ্য দিয়ে আয় করব না।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SAFETY DECLARATION ================= -->
+    <section class="sec" id="safety" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="declare reveal">
+          <span class="tag" data-i18n="d_tag">নিরাপত্তা ও স্বচ্ছতা</span>
+          <h2 data-i18n="d_h2">নিরাপত্তা ও স্বচ্ছতা — appটি কী করে, কী করে না</h2>
+          <p class="d-intro" data-i18n="d_intro">Youth Protection তৈরি হয়েছে নিরাপত্তা ও পূর্ণ স্বচ্ছতাকে ভিত্তি করে। এই app কী করে আর কী করে না — প্রতিটি তথ্য নিচে পরিষ্কারভাবে দেওয়া হলো, যাতে যে কেউ যাচাই করে নিতে পারে।</p>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_1">এই app-এ কোনো virus, malware বা ক্ষতিকর code নেই — এটি তোমার ফোনের কোনো ক্ষতি করে না।</p></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_2">কোনো বিজ্ঞাপন নেই, কোনো tracker নেই।</p></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_3">তোমার কোনো তথ্য সংগ্রহ করা হয় না, আর কোনো তথ্য কোথাও পাঠানোও হয় না — সবকিছু শুধু তোমার ফোনেই থাকে।</p></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_4">খারাপ সাইট block হয় শুধু তোমার নিজের Private DNS setting-এর মাধ্যমে (CleanBrowsing) — app তোমার browsing দেখে না, পড়ে না, রাখেও না।</p></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_5">App শুধু সেই permission-গুলোই চায়, যেগুলো সত্যিই দরকার — প্রতিটির কারণ উপরের স্বচ্ছতা অংশে খোলামেলা লেখা আছে।</p></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_6">Uninstall করলেই app-এর সবকিছু তোমার ফোন থেকে পুরোপুরি মুছে যায় — পেছনে কিছুই থেকে যায় না।</p></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><p data-i18n="d_7">অ্যাপটি মাঝে মাঝে GitHub থেকে শুধু নতুন version-এর তথ্য পড়ে দেখে — কোনো তথ্য কখনো কোথাও পাঠায় না।</p></li>
+          </ul>
+          <p class="d-close" data-i18n="d_close">Play Store-এর বাইরে থেকে install করা সব app-এর বেলায়ই Android ও Google Play Protect সতর্কতা দেখায় ও স্ক্যান করে — এটি একটি স্বাভাবিক নিরাপত্তা-ধাপ, কোনো app ক্ষতিকর হওয়ার প্রমাণ নয়। স্ক্যান শেষ হলেই install স্বাভাবিকভাবে সম্পন্ন হয়।</p>
+          <div class="sign">— <b class="en">Saidul Mostafa Chowdhury</b><span data-i18n="d_sign_role">, Founder ও Developer, Youth Protection</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALL ================= -->
+    <section class="sec" id="install">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="i_tag">ইনস্টল গাইড</span>
+          <h2 data-i18n="i_h2">APK এলে যেভাবে ইনস্টল করবে</h2>
+          <p data-i18n="i_p">Play Store ছাড়াই, সরাসরি এই website থেকে — ছয়টি সহজ ধাপে, ধীরে ধীরে। বিরক্ত হওয়ার কিছু নেই; প্রতিটি ধাপে কী ঘটবে, আগেই জেনে নাও।</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="num"><span data-i18n="step">ধাপ</span> 1</div>
+            <h3 data-i18n="s1_h">APK ডাউনলোড করো</h3>
+            <p data-i18n="s1_p">এই পেজের Download বাটনে চাপ দিলেই app-এর APK ফাইল ফোনে নেমে আসবে।</p>
+          </div>
+          <div class="step reveal">
+            <div class="num"><span data-i18n="step">ধাপ</span> 2</div>
+            <h3 data-i18n="s2_h">ডাউনলোড করা ফাইলটি খোলো</h3>
+            <p data-i18n="s2_p">Download শেষ হলে উপরের notification-এ চাপ দাও — অথবা Files app → Downloads থেকে Youth Protection-এর APK ফাইলটি খোলো।</p>
+          </div>
+          <div class="step reveal">
+            <div class="num"><span data-i18n="step">ধাপ</span> 3</div>
+            <h3 data-i18n="s3_h">Install-এর অনুমতি দাও</h3>
+            <p data-i18n="s3_p">Android জিজ্ঞেস করলে "Allow from this source" চালু করে দাও — Play Store-এর বাইরের সব app-এর বেলায়ই এই ধাপটা আসে, ভয়ের কিছু নয়।</p>
+          </div>
+          <div class="step reveal">
+            <div class="num"><span data-i18n="step">ধাপ</span> 4</div>
+            <h3 data-i18n="s4_h">Install বাটনে চাপ দাও</h3>
+            <p data-i18n="s4_p">এবার Install চাপলেই app বসতে শুরু করবে — সাধারণত কয়েক সেকেন্ডের কাজ।</p>
+          </div>
+          <div class="step wait reveal">
+            <div class="num"><span data-i18n="step">ধাপ</span> 5</div>
+            <h3 data-i18n="s5_h">একটু ধৈর্য ধরো — স্ক্যান চলছে</h3>
+            <p data-i18n="s5_p">Install শেষের দিকে এসে কিছুক্ষণ আটকে থাকতে পারে — Google Play Protect তখন app-টি স্ক্যান করে। এটা একদম স্বাভাবিক। Cancel চেপো না; এক-দুই মিনিট অপেক্ষা করলেই install শেষ হয়ে যাবে।</p>
+          </div>
+          <div class="step reveal">
+            <div class="num"><span data-i18n="step">ধাপ</span> 6</div>
+            <h3 data-i18n="s6_h">Play Protect সতর্ক করলে</h3>
+            <p data-i18n="s6_p">স্ক্যানের পর সতর্কবার্তা এলে ঘাবড়িয়ো না — "Install anyway" (অথবা "I understand the risk") বেছে নিলেই install সম্পূর্ণ হবে। App-টি সরাসরি এই website থেকে দেওয়া বলেই এই বার্তাটা আসে।</p>
+          </div>
+        </div>
+        <div class="install-note reveal">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5V8"/></svg>
+          <p data-i18n="i_note">Install হয়ে গেলে app খুলে এক ট্যাপে Protection ON করো, Profile সাজিয়ে নিয়ত করো — তোমার যাত্রা শুরু। Update এলে নতুন সংস্করণ এই website-এই পাওয়া যাবে, আর প্রতিটি update-এও একই ধাপগুলোই লাগবে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROADMAP + LANGUAGES ================= -->
+    <section class="sec" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="r_tag">রোডম্যাপ</span>
+          <h2 data-i18n="r_h2">যাত্রাটা যেভাবে এগোচ্ছে</h2>
+        </div>
+        <div class="road">
+          <div class="phase reveal">
+            <span class="st done" data-i18n="ph1_st">সম্পন্ন</span>
+            <h3 data-i18n="ph1_h">Phase 1 — Interactive Prototype</h3>
+            <p data-i18n="ph1_p">পুরো interface তৈরি ও যাচাই করা: Protection, Unlock Exam, Iron Will Journey, Profile, ৫ ভাষা ও Dark/Light theme।</p>
+          </div>
+          <div class="phase reveal">
+            <span class="st done" data-i18n="ph2_st">সম্পন্ন</span>
+            <h3 data-i18n="ph2_h">Phase 2 — আসল Android APK</h3>
+            <p data-i18n="ph2_p">সত্যিকারের DNS blocking, ফোনে স্থায়ীভাবে streak ও profile save, আসল exam gate — এখন এই পেজের Download বাটন থেকেই ডাউনলোড করা যাচ্ছে।</p>
+          </div>
+          <div class="phase reveal">
+            <span class="st later" data-i18n="ph3_st">Research চলছে</span>
+            <h3 data-i18n="ph3_h">Phase 3 — Reels Blocking</h3>
+            <p data-i18n="ph3_p">YouTube Shorts, Facebook Reels ও TikTok — accessibility পদ্ধতিতে app-এর ভেতরের reels আটকানোর research চলছে; বাকি app চালু থাকবে।</p>
+          </div>
+        </div>
+        <div style="margin-top:52px" class="reveal">
+          <h3 style="font-size:1.15rem;margin-bottom:16px" data-i18n="lang_h">নিজের ভাষায় ব্যবহার করো</h3>
+          <div class="langs">
+            <span class="lang-chip">বাংলা <span>Bangla</span></span>
+            <span class="lang-chip en">English <span>EN</span></span>
+            <span class="lang-chip">العربية <span>Arabic • RTL</span></span>
+            <span class="lang-chip">اردو <span>Urdu • RTL</span></span>
+            <span class="lang-chip">हिन्दी <span>Hindi</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="sec" id="faq" style="padding-top:0">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="tag" data-i18n="q_tag">জিজ্ঞাসা</span>
+          <h2 data-i18n="q_h2">সাধারণ প্রশ্নের উত্তর</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq reveal">
+            <summary><span data-i18n="q1">App-টা কি সত্যিই সম্পূর্ণ ফ্রি?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a1">হ্যাঁ — বিশ্বের সবার জন্য, চিরদিন ফ্রি। কোনো premium version নেই, কোনো feature paywall-এর পেছনে নেই, কোনো বিজ্ঞাপনও নেই।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q2">Play Store-এ নেই কেন? APK কেন?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a2">Play Store accessibility-ভিত্তিক সুরক্ষা app-এর ওপর কড়া বিধিনিষেধ দেয়, আর ফি-ও লাগে। APK পথে update সম্পূর্ণ নিজেদের হাতে থাকে, আর app থাকে সত্যিকারের ফ্রি।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q3">Protection চালু থাকলে banking বা পড়াশোনার সাইটে সমস্যা হবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a3">না। Block হয় শুধু পরিচিত ক্ষতিকর domain — adult সাইট। জুয়া সাইট ব্লক এখনো app-এ নেই; ভবিষ্যতে আসবে, ইনশাআল্লাহ। Banking/bKash, শিক্ষা, অফিস, map ও জরুরি সেবা সবসময় স্বাভাবিকভাবে চলবে।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q4">Protection বন্ধ করতে চাইলে কী হবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a4">Unlock Exam দিতে হবে — ১০টি কঠিন প্রশ্নে অন্তত ৮টি সঠিক (৮/১০) উত্তর পেলেই কেবল বন্ধ হবে। উদ্দেশ্য শাস্তি নয়; আবেগের মুহূর্তের হঠাৎ সিদ্ধান্ত থেকে তোমাকে বাঁচানো। একবার পাস করতে না পারলে আবার চেষ্টা করার আগে ১ ঘণ্টা অপেক্ষা করতে হয়।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q5">কখনো পিছলে গেলে আমার streak কি শেষ?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a5">Streak নতুন করে শুরু হবে, কিন্তু তোমার সেরা streak, মোট পরিষ্কার দিন আর পুরনো ইতিহাস থেকে যাবে। Comeback এখানে ব্যর্থতা নয় — যাত্রার অংশ।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q6">Reels (Shorts/Reels/TikTok) কি block হবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a6">TikTok আলাদা app বলে পুরোপুরি block সহজ। YouTube Shorts ও Facebook Reels একই domain থেকে আসে বলে DNS দিয়ে আলাদা করা যায় না — তাই Phase 3-তে accessibility পদ্ধতিতে এগুলো আটকানোর কাজ চলছে। প্রথম সংস্করণে reels blocking থাকছে না — এই কথাটাও আমরা লুকাই না।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q7">আমার তথ্য কি কোথাও পাঠানো হয়?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a7">না। কোনো tracking নেই, কোনো analytics-এর কাছে তথ্য বিক্রি নেই। কোন permission কেন লাগে — উপরের স্বচ্ছতা অংশে সব খোলামেলা লেখা আছে।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q8">Install হতে দেরি হচ্ছে, বা Play Protect সতর্কতা দেখাচ্ছে — ভয়ের কিছু আছে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a8">না। Play Store-এর বাইরে থেকে install করা প্রতিটি app-কেই Google Play Protect স্ক্যান করে — তাতেই install শেষের দিকে কিছুক্ষণ আটকে থাকে। Cancel না চেপে অপেক্ষা করলেই install শেষ হবে; সতর্কতা এলে "Install anyway" বেছে নাও। App-টি কীভাবে নিরাপদ থাকে, তা উপরের নিরাপত্তা ও স্বচ্ছতা অংশে পরিষ্কারভাবে দেওয়া আছে।</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="sec final">
+      <div class="wrap reveal">
+        <h2 data-i18n="final_h">আজ থেকেই শুরু হোক তোমার Iron Will যাত্রা।</h2>
+        <p data-i18n="final_p">এক ট্যাপে সুরক্ষা। প্রতিদিন অনুপ্রেরণা। প্রতিটি পরিষ্কার দিনে একটি করে rank। সম্পূর্ণ ফ্রি — চিরদিন।</p>
+        <a class="btn btn-gold" href="https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk" style="font-size:1.06rem;padding:16px 34px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
+          <span data-i18n="cta_download">APK ডাউনলোড করুন</span>
+        </a>
+        <p style="margin-top:16px"><span class="version-chip" data-i18n="version_label">বর্তমান version: v0.6.4</span></p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot-in">
+        <a class="brand" href="#top" style="font-size:.98rem">
+          <span class="mark" style="width:32px;height:32px;border-radius:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#e9c95c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
+          <span>Youth Protection</span>
+        </a>
+        <p data-i18n="foot_note">সম্পূর্ণ ফ্রি • কোনো বিজ্ঞাপন নেই • পূর্ণ স্বচ্ছতা — যুবসমাজের সুরক্ষায়।</p>
+      </div>
+    </footer>
+
+    <script>
+      /* ---------- Theme (in-memory; follows system until toggled) ---------- */
+      var root = document.documentElement;
+      var sun = document.getElementById('themeIconSun');
+      var moon = document.getElementById('themeIconMoon');
+      function applyTheme(t){
+        root.setAttribute('data-theme', t);
+        sun.style.display = t === 'dark' ? 'none' : 'block';
+        moon.style.display = t === 'dark' ? 'block' : 'none';
+      }
+      applyTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ---------- Header menu (top-right dropdown) ---------- */
+      var menuBtn = document.getElementById('menuToggle');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var menuIconOpen = document.getElementById('menuIconOpen');
+      var menuIconClose = document.getElementById('menuIconClose');
+      function setMenu(open){
+        mobileMenu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuIconOpen.style.display = open ? 'none' : 'block';
+        menuIconClose.style.display = open ? 'block' : 'none';
+      }
+      menuBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        setMenu(!mobileMenu.classList.contains('open'));
+      });
+      var menuLinks = mobileMenu.querySelectorAll('a');
+      for (var m=0;m<menuLinks.length;m++) menuLinks[m].addEventListener('click', function(){ setMenu(false); });
+      var mmCta = mobileMenu.querySelector('.mm-cta');
+      if (mmCta) mmCta.addEventListener('click', function(){ setMenu(false); });
+      document.addEventListener('click', function(e){
+        if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target)) setMenu(false);
+      });
+      document.addEventListener('keydown', function(e){ if(e.key==='Escape') setMenu(false); });
+
+      /* ---------- Live streak timer in the phone mockup ---------- */
+      var base = 3*86400 + 7*3600 + 14*60 + 6; /* 3d 07h 14m 06s demo streak */
+      var t0 = Date.now();
+      var timerEl = document.getElementById('streakTimer');
+      function pad(n){ return (n<10?'0':'')+n; }
+      function tick(){
+        var s = base + Math.floor((Date.now()-t0)/1000);
+        var d = Math.floor(s/86400); s -= d*86400;
+        var h = Math.floor(s/3600); s -= h*3600;
+        var m = Math.floor(s/60); var sec = s - m*60;
+        timerEl.textContent = d+' : '+pad(h)+' : '+pad(m)+' : '+pad(sec);
+      }
+      tick(); setInterval(tick, 1000);
+
+      /* ---------- Scroll reveal (respects reduced motion) ---------- */
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealEls = document.querySelectorAll('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        for (var j=0;j<revealEls.length;j++) revealEls[j].classList.add('in');
+      } else {
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, {threshold:.12});
+        for (var k=0;k<revealEls.length;k++) io.observe(revealEls[k]);
+      }
+
+      /* ---------- Bangla / English toggle ---------- */
+      var I18N = {
+        en: {
+          brand_sub:'Youth Protection App', nav_features:'Features', nav_journey:'Iron Will Journey',
+          nav_trans:'Transparency', nav_safety:'Safety', nav_install:'Install', nav_faq:'FAQ', nav_dev:'Developer', nav_download:'Download APK', menu_head:'Menu',
+          hero_badge:'100% Free • No Ads • For Everyone, Everywhere',
+          hero_h1:'Permanent freedom from <span class="gold">bad sites</span> — in one tap.',
+          hero_lede:'Turn Youth Protection on once and adult sites stay blocked via Private DNS — and turning it off means passing a hard Unlock Exam. Plus daily religious motivation, and a rank worth earning for every clean day.',
+          cta_download:'Download APK', cta_how:'See how it works', version_label:'Current version: v0.6.4',
+          hero_soon:'Android APK • <b>v0.6.4</b> — download it now.',
+          chip_free:'100% free, forever', chip_ads:'No ads, ever', chip_track:'No tracking', chip_lang:'5 languages',
+          p_on:'Protection ON — intention made',
+          d4_greet:'Assalamu Alaikum', d4_name:'Saidul Mostafa', d4_date:'Monday, 30 November 2026',
+          d4_rank_pill:'Rank: Recruit • 1/13', d4_prot_on:'Protection ON',
+          d4_prayer_h:'Today’s Prayer', d4_prayer_v:'4 of 5 waqt',
+          d4_fajr:'Fajr', d4_dhuhr:'Dhuhr', d4_asr:'Asr', d4_maghrib:'Maghrib', d4_isha:'Isha',
+          d4_level_h:'Protection level', d4_lv1:'Light', d4_lv2:'Medium', d4_lv3:'Strong',
+          d4_tile_streak:'Streak (days)', d4_tile_total:'Total clean days', d4_tile_rank:'Rank',
+          d4_r_recruit:'Recruit', d4_r_cadet:'Cadet', d4_r_private:'Private', d4_r_corporal:'Corporal', d4_r_sergeant:'Sergeant', d4_r_knight:'Knight',
+          d4_current:'Current',
+          d4_th1:'Patience', d4_th2:'Repentance', d4_th3:'Hope', d4_th4:'Gratitude', d4_th5:'Self-control',
+          d4_dua_h:'Dua of the Day', d4_dua:'“O Allah, keep my heart firm upon Your obedience.”',
+          d4_pf_sub:'Recruit • Day 3', d4_ach_h:'Achievements', d4_ach_streak:'Streak (days)', d4_ach_prayer:'Prayer', p_days:'clean days', p_next:'Next rank Knight-Captain — 3 days to go',
+          p_verse_t:'Daily Motivation',
+          p_verse:'A verse from the Qur’an and a hadith every day — fuel to keep your will strong.',
+          tab_home:'Home', tab_prot:'Protection', tab_mot:'Motivation', tab_journey:'Journey', tab_profile:'Profile',
+          cap_h:'See inside the app before you install —',
+          pr_status:'Protection ON — DNS filtering active', pr_title:'Protection', pr_toggle_sub:'One tap ON — always on guard',
+          pr_adult:'Adult sites', pr_adult_v:'Blocked • thousands of domains',
+          pr_gamb:'Gambling sites', pr_gamb_v:'Upcoming',
+          pr_custom:'Your own blocklist', pr_custom_v:'Upcoming',
+          pr_exam_h:'Unlock Exam to switch off', pr_exam_p:'At least 8 correct out of 10 hard questions (8/10) — no impulse exits.',
+          mo_verse_h:'Verse of the Day', mo_verse:'“Indeed, with hardship comes ease.”', mo_verse_ref:'Surah Ash-Sharh — 94:6',
+          mo_hadith_h:'Hadith of the Day', mo_hadith:'“The strong is not the one who wrestles people down — the strong is the one who controls himself in anger.”', mo_hadith_ref:'Sahih al-Bukhari & Muslim',
+          mo_keep_h:'Keep your will strong', mo_keep:'3 clean days — win today as well.', mo_niyyah:'Today’s intention is set',
+          jn_up_h:'Ranks ahead', jn_badges_h:'Milestone badges',
+          pf_name:'Your name & photo', pf_sub:'Recruit • Day 3', pf_best:'Best streak (days)', pf_total:'Total clean days',
+          pf_share_h:'Achievement Card', pf_share:'A beautiful card at every milestone — share it on WhatsApp and Facebook.', pf_save:'Streak & profile saved on your phone',
+          st_lang:'Language', st_lang_v:'Bangla', st_theme:'Theme', st_trans_v:'Why each access is taken',
+          st_notif:'Notifications', st_notif_v:'Daily motivation', st_about:'About',
+          st_free_h:'Free forever', st_free_p:'No ads. No premium lock. Ever.',
+          fact_price:'Free forever — no premium lock', fact_ads:'Ads & trackers', fact_ranks:'Iron Will ranks — Recruit to Iron Legend', fact_langs:'Languages — Bangla, English, Arabic, Urdu, Hindi',
+          feat_tag:'Features', feat_h2:'Easy to start — hard to abandon.',
+          feat_p:'Every feature serves one goal: make staying away from bad influence the easiest choice, and going back the hardest.',
+          feat_live_h:'In the app now', feat_up_h:'Coming — Upcoming', feat_up_p:'The features below are not in the app yet — they will come in the future, Insha’Allah.', up_tag:'Upcoming',
+          f1_h:'One-Tap Protection', f1_p:'Turn it on once and thousands of adult sites are blocked at network level through Private DNS. No browser can open them.', f1_pill:'Adult block • Private DNS',
+          f2_h:'Unlock Exam — Not Easy to Quit', f2_p:'To switch protection off you must answer at least 8 of 10 hard questions correctly (8/10). The impulse decision in a weak moment is blocked by design. If you fail, there is a 1-hour cooldown before you can try again.', f2_pill:'10 questions • 8/10 to pass',
+          f4_h:'Daily Motivation', f4_p:'A Qur’anic verse and a hadith every day — to restore strength in weak moments, in your own language.', f4_pill:'Verses • Hadith • Daily',
+          f5_h:'Your Own Blocklist', f5_p:'This feature is not in the app yet. In the future you will be able to add any site yourself — knowing your own weak spots best — and block it permanently. Coming, Insha’Allah.', f5_pill:'Custom block • Upcoming',
+          f6_h:'Profile & Your History', f6_p:'No sign-in needed — your streak, rank, badges and full journey history stay on your phone, in one premium dashboard, with your own profile photo. Everything is saved only on your device.', f6_pill:'Streak • Rank • History',
+          f7_h:'Gambling Site Block', f7_p:'This feature is not in the app yet. Gambling sites are planned to be blocked the same way in a future update — coming, Insha’Allah.', f7_pill:'Gambling block • Upcoming',
+          f8_h:'Account & Backup', f8_p:'There is no sign-in or account in the app right now — everything stays only on your phone. Sign-in and backup/sync may come in the future — Insha’Allah.', f8_pill:'Sign-in • Backup • Upcoming',
+          j_tag:'Iron Will Journey', j_h2:'Every clean day — a new rank.',
+          j_p:'Not just a number — an identity. The longer you stay away from bad sites, the higher your rank climbs: 13 steps from Recruit to Iron Legend.',
+          d0:'Day 0 — The start',
+          share_h:'Your rank — shared with pride', share_p:'Every milestone creates a beautiful achievement card — share it on WhatsApp, Facebook, Telegram or X, or download the PNG card and post it anywhere. Your journey becomes someone else’s inspiration.',
+          jp1_h:'Live streak counter', jp1_p:'Clean days inside a golden ring, with a clock ticking up every second below — days : hours : minutes : seconds. Watching progress grow is the greatest reward.',
+          jp2_h:'Honour at every rank', jp2_p:'Each step carries its own message of honour and a milestone badge — and the countdown to the next rank always keeps the pull alive. Each rank-up brings a celebration with the “Master Your Nafs” card, and the rank tag grows more premium at every rank. The Nafs art card now lives permanently on the Journey screen.',
+          jp3_h:'A slip is not shame — it is a comeback', jp3_p:'If you ever fall, the streak restarts but your history is never erased. People return with dignity, not shame.',
+          jp4_h:'Your journey, in 5 languages', jp4_p:'Bangla, English, Arabic, Urdu and Hindi — with full right-to-left layout for Arabic and Urdu. Dark, Light and Auto themes included.',
+          t_tag:'Transparency', t_h2:'Every access, explained openly.',
+          t_p:'Trust should be informed, not blind. What the app takes from your device, why it takes it, and what it never takes — know it all before you install.',
+          t_take_h:'What is accessed — and why',
+          t_take_1:'<b>Private DNS setting (CleanBrowsing)</b> — bad sites are blocked only through your phone’s own Private DNS setting. The app never sees, reads or stores your browsing.',
+          t_take_2:'<b>A photo you choose yourself</b> — for your profile picture, only the image you pick from your gallery. Your photo library is never browsed.',
+          t_never_h:'What is never done',
+          t_never_1:'No ads and no ad networks — so no ad tracking either.',
+          t_never_2:'Your browsing history, location, contacts and messages are never collected or sold.',
+          t_never_3:'No hidden costs — no feature is locked behind a paywall.',
+          t_never_4:'Real bKash, banks and Facebook never ask for OTP/PIN — and neither will this app.',
+          honest_h:'The honest limits, stated clearly',
+          honest_p:'No app can guarantee your data will never leak — anyone who promises that is lying. Our promise: block the known dangers and reduce the risk greatly. And a factory reset removes any app’s protection — we do not hide that either. Only harmful domains are blocked; banking, study, work, maps and emergency services always work normally.',
+          dev_tag:'From the Developer', dev_h2:'Who built this app — and why?',
+          dev_p:'No company. No investors. My dream — to protect the youth.',
+          dev_role:'Founder & Developer, Youth Protection',
+          dev_site:'My Personal Website',
+          dev_profile_label:'Personal Website Profile',
+          dev_profile_desc:'My own story, teaching, writing and work — in my own words, in one place.',
+          dev_profile_visit:'Visit my profile',
+          dev_chip_teacher:'Teacher', dev_chip_founder:'Founder', dev_chip_captain:'Captain',
+          dev_story_1:'By profession, I am a teacher of English — and every day I watch how adult content and online gambling silently steal a generation’s attention, character and future. I have learned that advice alone is not enough; what was needed was a tool that stands as a real barrier at the very moment of temptation.',
+          dev_story_2:'That is why I built Youth Protection: protection in one tap, a hard exam to switch it off, daily religious motivation, and a rank of honour for every clean day. My belief is simple — if technology can drag the youth towards destruction, the same technology can protect them.',
+          mission_h:'Mission — My Aim', mission_p:'My aim is to put a free shield in every young person’s hand — one that keeps them away from the harm of adult content, with no cost, no ads and no hidden conditions.',
+          vision_h:'Vision — My Dream', vision_p:'I dream of a generation that can stand proudly against digital temptation, in its own language and with the strength of its own faith — where staying clean is not shame, but an identity of honour.',
+          goal_h:'Goal — My Promise', goal_p:'My promise: I will keep this app completely free for everyone in the world, forever; I will keep full transparency — always stating openly why each access is taken; and I will never earn from ads or from users’ data.',
+          d_tag:'Safety & Transparency', d_h2:'Safety & transparency — what the app does, and what it does not',
+          d_intro:'Youth Protection is built on safety and full transparency. What the app does — and what it does not do — is set out plainly below, so anyone can check for themselves.',
+          d_1:'This app contains no virus, malware or harmful code — it does not harm your phone in any way.',
+          d_2:'There are no ads and no trackers.',
+          d_3:'None of your data is collected, and no data is sent anywhere — everything stays only on your phone.',
+          d_4:'Bad sites are blocked only through your own Private DNS setting (CleanBrowsing) — the app never sees, reads or stores your browsing.',
+          d_5:'The app asks only for the permissions it truly needs — and the reason for each one is explained openly in the Transparency section above.',
+          d_6:'Uninstalling removes everything the app placed on your phone — nothing is left behind.',
+          d_7:'The app occasionally reads update information from GitHub — it never sends any data anywhere.',
+          d_close:'Android and Google Play Protect show a caution and run a scan for every app installed from outside the Play Store — that is a normal safety step, not evidence that an app is harmful. Once the scan finishes, installation completes as usual.',
+          d_sign_role:', Founder & Developer, Youth Protection',
+          i_tag:'Install Guide', i_h2:'How you will install the APK',
+          i_p:'No Play Store needed — straight from this website, in six calm, easy steps. Nothing to get annoyed about; know in advance what happens at each step.',
+          step:'Step',
+          s1_h:'Download the APK', s1_p:'Tap the Download button on this page and the app’s APK file lands on your phone.',
+          s2_h:'Open the downloaded file', s2_p:'When the download finishes, tap the notification — or open the Youth Protection APK from Files → Downloads.',
+          s3_h:'Allow installation', s3_p:'If Android asks, turn on “Allow from this source” — this step appears for every app installed outside the Play Store, and there is nothing to fear.',
+          s4_h:'Tap Install', s4_p:'Now tap Install and the app starts installing — usually a matter of seconds.',
+          s5_h:'Be patient — a scan is running', s5_p:'The install may pause near the end for a while — Google Play Protect is scanning the app at that moment. This is completely normal. Do not tap Cancel; wait a minute or two and the install will finish.',
+          s6_h:'If Play Protect warns you', s6_p:'Do not be alarmed if a caution appears after the scan — choose “Install anyway” (or “I understand the risk”) and the install will complete. The message appears simply because the app is given directly from this website.',
+          i_note:'Once installed, open the app, turn Protection ON with one tap, set up your profile and make your intention — your journey begins. New versions will be published on this website, and every update follows these same steps.',
+          r_tag:'Roadmap', r_h2:'How the journey is moving',
+          ph1_st:'Done', ph1_h:'Phase 1 — Interactive Prototype', ph1_p:'The full interface, built and verified: Protection, Unlock Exam, Iron Will Journey, Profile, 5 languages and Dark/Light themes.',
+          ph2_st:'Done', ph2_h:'Phase 2 — The Real Android APK', ph2_p:'Real DNS blocking, streak & profile saved permanently on the phone, and the real exam gate — it is available now from this page’s Download button.',
+          ph3_st:'In research', ph3_h:'Phase 3 — Reels Blocking', ph3_p:'YouTube Shorts, Facebook Reels and TikTok — research is ongoing into blocking in-app reels with the accessibility method, while the rest of each app keeps working.',
+          lang_h:'Use it in your own language',
+          q_tag:'FAQ', q_h2:'Frequently asked questions',
+          q1:'Is the app really completely free?', a1:'Yes — for everyone in the world, forever. There is no premium version, no feature behind a paywall, and no ads.',
+          q2:'Why is it not on the Play Store? Why APK?', a2:'The Play Store places strict limits on accessibility-based protection apps, and charges a fee. The APK route keeps updates fully in our hands — and keeps the app truly free.',
+          q3:'Will banking or study sites break while protection is on?', a3:'No. Only known harmful domains are blocked — adult sites. Gambling blocking is not in the app yet; it will come in the future, Insha’Allah. Banking/bKash, education, office, maps and emergency services always work normally.',
+          q4:'What happens if I want to turn protection off?', a4:'You must take the Unlock Exam — answer at least 8 of 10 hard questions correctly (8/10). The point is not punishment; it is saving you from an impulse decision in a weak moment. If you fail, there is a 1-hour cooldown before you can try again.',
+          q5:'If I slip, is my streak finished?', a5:'The streak restarts, but your best streak, total clean days and past history remain. A comeback here is not failure — it is part of the journey.',
+          q6:'Will Reels (Shorts / Reels / TikTok) be blocked?', a6:'TikTok is a separate app, so blocking it fully is easy. YouTube Shorts and Facebook Reels come from the same domains as the main apps, so DNS cannot separate them — that is why Phase 3 uses the accessibility method. Reels blocking is not in the first release — and we do not hide that either.',
+          q7:'Is my data sent anywhere?', a7:'No. There is no tracking and no data sold to analytics. Why each permission is needed is written openly in the Transparency section above.',
+          q8:'The install is taking long, or Play Protect shows a warning — is something wrong?', a8:'No. Google Play Protect scans every app installed from outside the Play Store — and that is why the install pauses near the end. Just wait, and do not tap Cancel; if a warning appears, choose “Install anyway”. How the app stays safe is set out plainly in the Safety & Transparency section above.',
+          final_h:'Let your Iron Will journey begin today.',
+          final_p:'Protection in one tap. Motivation every day. A rank for every clean day. Completely free — forever.',
+          foot_note:'Completely free • No ads • Full transparency — for the protection of the youth.'
+        }
+      };
+      var lang = 'bn';
+      var langBtn = document.getElementById('langToggle');
+      /* Snapshot the authored Bangla so the toggle works both ways without reload */
+      var bnText = {}, bnHtml = {};
+      (function(){
+        var els = document.querySelectorAll('[data-i18n]');
+        for (var i=0;i<els.length;i++) bnText[els[i].getAttribute('data-i18n')] = els[i].textContent;
+        var hels = document.querySelectorAll('[data-i18n-html]');
+        for (var j=0;j<hels.length;j++) bnHtml[hels[j].getAttribute('data-i18n-html')] = hels[j].innerHTML;
+      })();
+      function setLang(l){
+        lang = l;
+        document.documentElement.lang = l === 'bn' ? 'bn' : 'en';
+        langBtn.textContent = l === 'bn' ? 'EN' : 'বাং';
+        var dict = l === 'bn' ? bnText : I18N.en;
+        var els = document.querySelectorAll('[data-i18n]');
+        for (var i=0;i<els.length;i++){
+          var key = els[i].getAttribute('data-i18n');
+          if (dict[key] !== undefined) els[i].textContent = dict[key];
+        }
+        var hdict = l === 'bn' ? bnHtml : I18N.en;
+        var hels = document.querySelectorAll('[data-i18n-html]');
+        for (var j=0;j<hels.length;j++){
+          var hk = hels[j].getAttribute('data-i18n-html');
+          if (hdict[hk] !== undefined) hels[j].innerHTML = hdict[hk];
+        }
+      }
+      langBtn.addEventListener('click', function(){
+        setLang(lang === 'bn' ? 'en' : 'bn');
+      });
+
+      /* ---------- Hero phone: MANUAL screen switching (no auto-rotation) ---------- */
+      var slideTrack = document.getElementById('slideTrack');
+      var SLIDES = 5;
+      var tabEls = document.querySelectorAll('.p-tabs > button');
+      var dotEls = document.querySelectorAll('.show-dot');
+      var slideNameEl = document.getElementById('slideName');
+      var SLIDE_NAMES = {
+        bn: ['হোম', 'সুরক্ষা', 'যাত্রা', 'অনুপ্রেরণা', 'প্রোফাইল'],
+        en: ['Home', 'Protection', 'Journey', 'Motivation', 'Profile']
+      };
+      var curSlide = 0;
+      function showSlide(i){
+        curSlide = ((i % SLIDES) + SLIDES) % SLIDES;
+        slideTrack.style.transform = 'translateX(' + (-curSlide * 100) + '%)';
+        for (var tb = 0; tb < tabEls.length; tb++) tabEls[tb].classList.toggle('on', tb === curSlide);
+        for (var d = 0; d < dotEls.length; d++){
+          dotEls[d].classList.toggle('on', d === curSlide);
+          dotEls[d].setAttribute('aria-current', d === curSlide ? 'true' : 'false');
+        }
+        slideNameEl.textContent = SLIDE_NAMES[lang][curSlide];
+      }
+      /* Dots: click to jump straight to a screen */
+      for (var db = 0; db < dotEls.length; db++){
+        (function(n){ dotEls[n].addEventListener('click', function(){ showSlide(n); }); })(db);
+      }
+      /* Pill bottom-nav inside the phone: tap to switch screens */
+      for (var pb = 0; pb < tabEls.length; pb++){
+        (function(n){ tabEls[n].addEventListener('click', function(){ showSlide(n); }); })(pb);
+      }
+      /* Prev / next arrows on the sides of the phone frame */
+      document.getElementById('prevSlide').addEventListener('click', function(){ showSlide(curSlide - 1); });
+      document.getElementById('nextSlide').addEventListener('click', function(){ showSlide(curSlide + 1); });
+      /* Touch / pointer swipe left-right on the phone frame */
+      var swipeX = null;
+      var phoneEl = document.querySelector('.phone');
+      phoneEl.addEventListener('pointerdown', function(e){ swipeX = e.clientX; });
+      phoneEl.addEventListener('pointerup', function(e){
+        if (swipeX === null) return;
+        var dx = e.clientX - swipeX; swipeX = null;
+        if (Math.abs(dx) > 42) showSlide(curSlide + (dx < 0 ? 1 : -1));
+      });
+      phoneEl.addEventListener('pointercancel', function(){ swipeX = null; });
+      langBtn.addEventListener('click', function(){
+        slideNameEl.textContent = SLIDE_NAMES[lang][curSlide];
+      });
+      showSlide(0);
+    </script>
+  </body>
+</html>
