@@ -196,7 +196,7 @@
       }
       .hero-in{
         display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:48px;align-items:center;
-        padding:74px 0 84px;position:relative;z-index:1;min-width:0;max-width:100%;
+        padding:74px 20px 84px;position:relative;z-index:1;min-width:0;max-width:100%;
       }
       .hero-in>*{min-width:0;max-width:100%}
       .hero-badge{
@@ -206,6 +206,7 @@
       .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#43d68a;box-shadow:0 0 0 4px rgba(67,214,138,.18)}
       .hero h1{font-size:clamp(2.15rem,4.6vw,3.35rem);letter-spacing:-.015em;margin-bottom:18px;text-wrap:balance;word-break:normal;overflow-wrap:normal;max-width:100%}
       .hero h1 .gold{color:#e9c95c}
+      .hero h1 .hw{white-space:nowrap}
       .hero .lede{color:var(--hero-muted);font-size:1.13rem;max-width:min(34rem,100%);margin-bottom:30px;min-width:0}
       .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-bottom:14px}
       .soon-note{font-size:.88rem;color:var(--hero-muted)}
@@ -220,8 +221,9 @@
         border:1px solid rgba(238,247,240,.22);border-radius:999px;padding:6px 13px;color:var(--hero-ink);
       }
       .trust-chip svg{color:#43d68a;flex:none}
-      @media (max-width:900px){ .hero-in{grid-template-columns:minmax(0,1fr);padding:56px 0 64px} }
+      @media (max-width:900px){ .hero-in{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px} }
       @media (max-width:480px){ .hero h1{font-size:clamp(1.82rem,8.2vw,2.05rem);line-height:1.3} .hero .lede{font-size:1.04rem} .hero-cta .btn{max-width:100%} }
+      .hero .hero-in{padding-left:20px;padding-right:20px}
 
       /* ---------- Phone mockups ---------- */
       .phone-stage{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:100%;min-width:0;width:100%}
@@ -639,7 +641,7 @@
       <div class="wrap hero-in">
         <div>
           <span class="hero-badge"><span class="dot"></span><span data-i18n="hero_badge">সম্পূর্ণ ফ্রি • কোনো বিজ্ঞাপন নেই • সবার জন্য</span></span>
-          <h1 data-i18n-html="hero_h1">খারাপ সাইট থেকে <span class="gold">স্থায়ী মুক্তি</span> — এক ট্যাপেই।</h1>
+          <h1 data-i18n-html="hero_h1"><span class="hw">খারাপ</span> <span class="hw">সাইট</span> <span class="hw">থেকে</span> <span class="gold"><span class="hw">স্থায়ী</span> <span class="hw">মুক্তি</span></span> <span class="hw">—</span> <span class="hw">এক</span> <span class="hw">ট্যাপেই।</span></h1>
           <p class="lede" data-i18n="hero_lede">Youth Protection একবার চালু করলে Private DNS-এর মাধ্যমে adult সাইট বন্ধ হয়ে যায় — আর বন্ধ করতে হলে পাস করতে হয় কঠিন Unlock Exam। সঙ্গে প্রতিদিনের ধর্মীয় অনুপ্রেরণা আর প্রতিটি পরিষ্কার দিনের জন্য rank আর সম্মান।</p>
           <div class="hero-cta">
             <a class="btn btn-gold" href="https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk">
@@ -1293,7 +1295,7 @@
           brand_sub:'Youth Protection App', nav_features:'Features', nav_journey:'Iron Will Journey',
           nav_trans:'Transparency', nav_safety:'Safety', nav_install:'Install', nav_faq:'FAQ', nav_dev:'Developer', nav_download:'Download APK', menu_head:'Menu',
           hero_badge:'100% Free • No Ads • For Everyone, Everywhere',
-          hero_h1:'Permanent freedom from <span class="gold">bad sites</span> — in one tap.',
+          hero_h1:'<span class="hw">Permanent</span> <span class="hw">freedom</span> <span class="hw">from</span> <span class="gold"><span class="hw">bad</span> <span class="hw">sites</span></span> <span class="hw">—</span> <span class="hw">in</span> <span class="hw">one</span> <span class="hw">tap.</span>',
           hero_lede:'Turn Youth Protection on once and adult sites stay blocked via Private DNS — and turning it off means passing a hard Unlock Exam. Plus daily religious motivation, and a rank worth earning for every clean day.',
           cta_download:'Download APK', cta_how:'See how it works', version_label:'Current version: v0.6.5',
           hero_soon:'Android APK • <b>v0.6.5</b> — download it now.',
