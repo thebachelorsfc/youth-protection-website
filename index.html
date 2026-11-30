@@ -38,7 +38,9 @@
     <title>Youth Protection — Free App to Block Adult Sites</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root{
         --bg:#f3f6f2;
@@ -260,7 +262,7 @@
       }
       .phone-screen{
         border-radius:35px;overflow:hidden;background:#0d1a12;color:#eaf5ec;
-        min-height:600px;display:flex;flex-direction:column;position:relative;
+        height:755.7px;display:flex;flex-direction:column;position:relative;
       }
       .phone-screen::before{
         content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
@@ -360,6 +362,12 @@
       .phone-arrow.next{right:-16px}
       @media (max-width:480px){ .phone-arrow.prev{left:-8px} .phone-arrow.next{right:-8px} .phone-arrow{width:40px;height:40px} }
       .phone-screen{background:radial-gradient(120% 90% at 50% 0%,#143626 0%,#0d2317 46%,#08170f 100%)}
+      @media (max-width:354px){ .phone-screen{height:765.4px} }
+      @media (max-width:329px){ .phone-screen{height:788.6px} }
+      @media (max-width:319px){ .phone-screen{height:808.1px} }
+      @media (max-width:309px){ .phone-screen{height:828.7px} }
+      @media (max-width:295px){ .phone-screen{height:848.3px} }
+      @media (max-width:289px){ .phone-screen{height:885.3px} }
       .p-slide{gap:11px;padding:10px 14px 12px}
       .d4-card{
         background:linear-gradient(165deg,#173d29,#0f2a1c);
