@@ -720,7 +720,16 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
       .foot-guides a{color:var(--gold);font-weight:600;text-decoration:none}
       [data-theme="dark"] .foot-guides a{color:var(--gold-bright)}
     </style>
-  </head>
+  <style>
+/* Intro-section readability in the light theme (these elements were styled for the dark hero band) */
+#top .btn-ghost{color:#14532d;border-color:rgba(20,83,45,.55)}
+#top .trust-chip{color:#33463b;border-color:rgba(18,33,26,.28)}
+#top .version-chip{color:#8f6f14;border-color:rgba(143,111,20,.6);width:auto;white-space:normal}
+[data-theme="dark"] #top .btn-ghost{color:var(--hero-ink);border-color:rgba(238,247,240,.4)}
+[data-theme="dark"] #top .trust-chip{color:var(--hero-ink);border-color:rgba(238,247,240,.22)}
+[data-theme="dark"] #top .version-chip{color:#ecd27c;border-color:rgba(196,154,43,.5)}
+</style>
+</head>
   <body>
     <!-- ================= NAV ================= -->
     <header class="nav">

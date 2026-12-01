@@ -704,7 +704,12 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
       .foot-guides a{color:var(--gold);font-weight:600;text-decoration:none}
       [data-theme="dark"] .foot-guides a{color:var(--gold-bright)}
     </style>
-  </head>
+  <style>
+/* Version-chip readability in the light theme */
+.sec .version-chip{color:#8f6f14;border-color:rgba(143,111,20,.6)}
+[data-theme="dark"] .sec .version-chip{color:#ecd27c;border-color:rgba(196,154,43,.5)}
+</style>
+</head>
   <body>
     <!-- ================= NAV ================= -->
     <header class="nav">
