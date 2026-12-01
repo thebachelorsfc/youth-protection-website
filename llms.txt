@@ -1,0 +1,31 @@
+# Youth Protection
+
+> Youth Protection is a free Android app that blocks adult websites at the network level using Private DNS. To turn the protection off, the user must first pass a difficult Unlock Exam, so the protection cannot be removed in a moment of weakness.
+
+## Key facts
+
+- Price: Free. No ads.
+- Platform: Android
+- Current version: 0.6.10
+- Download (APK): https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk
+- How it works: Android Private DNS with CleanBrowsing filters. Blocking happens at the network level, so it works in browsers and apps, on Wi-Fi and mobile data.
+- Unlock Exam: 10 questions drawn from a bank of 108. Pass mark: 8 of 10. A failed attempt starts a 1-hour cooldown.
+- Journey: daily streaks and 13 ranks, from Recruit (day 0) to Iron Legend (day 365).
+- Extra: a simple prayer tracker that counts prayers only.
+- Languages: Bangla, English, Arabic, Urdu, Hindi.
+- No account, no sign-up, no VPN.
+- Developer: Saidul Mostafa Chowdhury — Assistant Teacher (English) at Madrasha Khairul Ummah; B.A. (Hons) in English, Port City International University; Founder of The Bachelors FC.
+- Contact: saidulmostafachy@gmail.com
+- Developer website: https://saidul-mostafa-chowdhury.vercel.app
+
+## Honest limits
+
+- Blocking of gambling websites is not included yet; it is planned, based on user demand.
+- Like any app, it cannot stop a factory reset or safe-mode removal. This is stated openly in the app and on the website.
+
+## Pages
+
+- Home (Bangla): https://youth-protection.vercel.app/
+- Home (English): https://youth-protection.vercel.app/en.html
+- Adult Sites Blocker — how the blocking works: https://youth-protection.vercel.app/adult-sites-blocker.html
+- Private DNS Guide — block adult websites yourself, step by step: https://youth-protection.vercel.app/private-dns-guide.html
