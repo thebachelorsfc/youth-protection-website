@@ -850,6 +850,13 @@ html[lang="en"] .trust-chip:nth-child(1){width:160.953px;white-space:nowrap}
 html[lang="en"] .trust-chip:nth-child(2){width:125.172px;white-space:nowrap}
 html[lang="en"] .trust-chip:nth-child(3){width:120.422px;white-space:nowrap}
 html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
+      /* P8: QR scan card beside the download button - desktop only (a phone cannot scan its own screen) */
+      .qrscan{display:none}
+      @media (min-width:901px){
+        .qrscan{display:inline-flex;flex-direction:column;align-items:center;gap:10px;vertical-align:middle;margin-left:22px;padding:16px 16px 13px;max-width:198px;background:rgba(255,255,255,.06);border:1px solid rgba(233,201,92,.45);border-radius:16px}
+        .qrscan img{width:132px;height:132px;padding:6px;background:#fff;border-radius:10px}
+        .qrscan span{font-size:.85rem;font-weight:600;line-height:1.45;text-align:center;color:var(--hero-ink)}
+      }
     </style>
   </head>
   <body>
@@ -1499,6 +1506,10 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>
           <span data-i18n="cta_download">Download APK</span>
         </a>
+        <div class="qrscan">
+          <img src="qr-apk.png" width="132" height="132" alt="QR code to download the APK" loading="lazy">
+          <span data-i18n="qr_scan">Viewing on a computer? Scan with your phone to download the app.</span>
+        </div>
         <p style="margin-top:16px"><span class="version-chip" data-i18n="version_label">Current version: v0.6.10</span></p>
       </div>
     </section>
@@ -1587,7 +1598,7 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
           hero_badge:'100% Free • No Ads • For Everyone, Everywhere',
           hero_h1:'<span class="hw">Youth</span> <span class="hw">Protection</span> <span class="hw">—</span> <span class="gold"><span class="hw">Free</span> <span class="hw">Adult</span> <span class="hw">Sites</span> <span class="hw">Blocker</span></span> <span class="hw">for</span> <span class="hw">Android</span>',
           hero_lede:'Turn Youth Protection on once and adult sites stay blocked via Private DNS — and turning it off means passing a hard Unlock Exam. Plus daily religious motivation, and a rank worth earning for every clean day.',
-          cta_download:'Download APK', cta_how:'See how it works', version_label:'Current version: v0.6.10',
+          qr_scan:'Viewing on a computer? Scan with your phone to download the app.', cta_download:'Download APK', cta_how:'See how it works', version_label:'Current version: v0.6.10',
           hero_soon:'Android APK • <b>v0.6.10</b> — download it now.',
           chip_free:'100% free, forever', chip_ads:'No ads, ever', chip_track:'No tracking', chip_lang:'5 languages',
           p_on:'Protection ON — intention made',

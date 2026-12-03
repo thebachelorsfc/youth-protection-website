@@ -708,6 +708,13 @@ html[lang="en"] .trust-chip:nth-child(1){width:160.953px;white-space:nowrap}
 html[lang="en"] .trust-chip:nth-child(2){width:125.172px;white-space:nowrap}
 html[lang="en"] .trust-chip:nth-child(3){width:120.422px;white-space:nowrap}
 html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
+      /* P8: QR scan card beside the download button - desktop only (a phone cannot scan its own screen) */
+      .qrscan{display:none}
+      @media (min-width:901px){
+        .qrscan{display:inline-flex;flex-direction:column;align-items:center;gap:10px;vertical-align:middle;margin-left:22px;padding:16px 16px 13px;max-width:198px;background:rgba(255,255,255,.06);border:1px solid rgba(233,201,92,.45);border-radius:16px}
+        .qrscan img{width:132px;height:132px;padding:6px;background:#fff;border-radius:10px}
+        .qrscan span{font-size:.85rem;font-weight:600;line-height:1.45;text-align:center;color:var(--hero-ink)}
+      }
     </style>
     <style>
       .sec-head h1{font-size:clamp(1.9rem,3.8vw,2.7rem);letter-spacing:-.01em;margin-bottom:12px;line-height:1.2}
@@ -877,6 +884,10 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
         <h2>Youth Protection App APK Download</h2>
         <p>This is the official Youth Protection app APK download. The button below fetches the latest version — v0.6.10 — straight from the app's official GitHub release: the same file linked from every page of this website. Free, with no mirrors and no modified copies.</p>
         <a class="btn btn-gold" href="https://github.com/thebachelorsfc/youth-protection/releases/latest/download/YouthProtection.apk" style="font-size:1.06rem;padding:16px 34px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg><span>Download APK</span></a>
+        <div class="qrscan">
+          <img src="qr-apk.png" width="132" height="132" alt="QR code to download the APK" loading="lazy">
+          <span>Viewing on a computer? Scan with your phone to download the app.</span>
+        </div>
         <p style="margin-top:16px"><span class="version-chip">Current version: v0.6.10</span></p>
         <p style="margin-top:10px">Android • APK • 100% free • No ads</p>
       </div>
