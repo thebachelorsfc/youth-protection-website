@@ -105,6 +105,54 @@
         "@type": "Answer",
         "text": "না। Play Store-এর বাইরে থেকে install করা প্রতিটি app-কেই Google Play Protect স্ক্যান করে — তাতেই install শেষের দিকে কিছুক্ষণ আটকে থাকে। Cancel না চেপে অপেক্ষা করলেই install শেষ হবে; সতর্কতা এলে \"Install anyway\" বেছে নাও। App-টি কীভাবে নিরাপদ থাকে, তা উপরের নিরাপত্তা ও স্বচ্ছতা অংশে পরিষ্কারভাবে দেওয়া আছে।"
       }
+    },
+    {
+      "@type": "Question",
+      "name": "কোন কোন ফোনে app-টা চলবে?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Private DNS সুবিধা আছে এমন Android ফোনে — Android 9 বা তার পরের version-এ। Samsung, Xiaomi, Huawei, Pixel — সব জনপ্রিয় brand-এই চলবে। তবে Settings-এ Private DNS-এর জায়গাটা brand ভেদে আলাদা; ঠিক পথটা ধাপে ধাপে দেখানো আছে এই সাইটের Private DNS guide পেজে।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "App-টা কি ব্যাটারি বেশি খরচ করবে?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "না। এই app কোনো VPN ব্যবহার করে না, আর নিজের কোনো always-on background service-ও চালায় না। Block হয় ফোনের নিজের Private DNS setting দিয়েই — তাই ব্যাটারির ওপর চাপ প্রায় নেই বললেই চলে।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Banking বা পড়াশোনার app-এ কি কোনো সমস্যা হবে?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "না। DNS filtering শুধু block করা category-র সাইটের lookup-এই কাজ করে। Banking/bKash, পড়াশোনা, অফিসসহ বাকি সব স্বাভাবিক app আগের মতোই চলবে — ওগুলোর কাজে কোনো হস্তক্ষেপ হয় না।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Protection বন্ধ করা এক ট্যাপে হয় না কেন?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ইচ্ছে করেই। বন্ধ করতে হলে Unlock Exam পাস করতে হয় — ১০৮টি প্রশ্নের bank থেকে আসা ১০টি প্রশ্নে অন্তত ৮টি সঠিক (৮/১০) উত্তর লাগে। একবার fail করলে আবার চেষ্টা করার আগে ১ ঘণ্টা অপেক্ষা করতে হয়। আবেগের মুহূর্তে এক ট্যাপেই সব খুলে গেলে সুরক্ষার মানে থাকে না — তাই এই বাধাটা উদ্দেশ্য করেই রাখা।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "জুয়ার সাইট কি block হয়?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "এখনো না — সত্যি কথাটা এটাই। জুয়া সাইট block করার কাজটা পরিকল্পনায় আছে, আর ব্যবহারকারীদের চাহিদা অনুযায়ী যোগ করা হবে। এখন block হয় শুধু adult সাইট।"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Account খুলতে বা sign up করতে হবে?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "না। কোনো account লাগে না, কোনো sign up-ও না — install করলেই ব্যবহার শুরু। আর app তোমার browsing দেখে না, পড়ে না, রাখেও না; browsing history কখনো সংগ্রহ বা বিক্রি করা হয় না — বিস্তারিত উপরের স্বচ্ছতা অংশে দেওয়া আছে।"
+      }
     }
   ]
 }
@@ -1413,6 +1461,30 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
             <summary><span data-i18n="q8">Install হতে দেরি হচ্ছে, বা Play Protect সতর্কতা দেখাচ্ছে — ভয়ের কিছু আছে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
             <p data-i18n="a8">না। Play Store-এর বাইরে থেকে install করা প্রতিটি app-কেই Google Play Protect স্ক্যান করে — তাতেই install শেষের দিকে কিছুক্ষণ আটকে থাকে। Cancel না চেপে অপেক্ষা করলেই install শেষ হবে; সতর্কতা এলে "Install anyway" বেছে নাও। App-টি কীভাবে নিরাপদ থাকে, তা উপরের নিরাপত্তা ও স্বচ্ছতা অংশে পরিষ্কারভাবে দেওয়া আছে।</p>
           </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q9">কোন কোন ফোনে app-টা চলবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a9">Private DNS সুবিধা আছে এমন Android ফোনে — Android 9 বা তার পরের version-এ। Samsung, Xiaomi, Huawei, Pixel — সব জনপ্রিয় brand-এই চলবে। তবে Settings-এ Private DNS-এর জায়গাটা brand ভেদে আলাদা; ঠিক পথটা ধাপে ধাপে দেখানো আছে এই সাইটের Private DNS guide পেজে।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q10">App-টা কি ব্যাটারি বেশি খরচ করবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a10">না। এই app কোনো VPN ব্যবহার করে না, আর নিজের কোনো always-on background service-ও চালায় না। Block হয় ফোনের নিজের Private DNS setting দিয়েই — তাই ব্যাটারির ওপর চাপ প্রায় নেই বললেই চলে।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q11">Banking বা পড়াশোনার app-এ কি কোনো সমস্যা হবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a11">না। DNS filtering শুধু block করা category-র সাইটের lookup-এই কাজ করে। Banking/bKash, পড়াশোনা, অফিসসহ বাকি সব স্বাভাবিক app আগের মতোই চলবে — ওগুলোর কাজে কোনো হস্তক্ষেপ হয় না।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q12">Protection বন্ধ করা এক ট্যাপে হয় না কেন?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a12">ইচ্ছে করেই। বন্ধ করতে হলে Unlock Exam পাস করতে হয় — ১০৮টি প্রশ্নের bank থেকে আসা ১০টি প্রশ্নে অন্তত ৮টি সঠিক (৮/১০) উত্তর লাগে। একবার fail করলে আবার চেষ্টা করার আগে ১ ঘণ্টা অপেক্ষা করতে হয়। আবেগের মুহূর্তে এক ট্যাপেই সব খুলে গেলে সুরক্ষার মানে থাকে না — তাই এই বাধাটা উদ্দেশ্য করেই রাখা।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q13">জুয়ার সাইট কি block হয়?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a13">এখনো না — সত্যি কথাটা এটাই। জুয়া সাইট block করার কাজটা পরিকল্পনায় আছে, আর ব্যবহারকারীদের চাহিদা অনুযায়ী যোগ করা হবে। এখন block হয় শুধু adult সাইট।</p>
+          </details>
+          <details class="faq reveal">
+            <summary><span data-i18n="q14">Account খুলতে বা sign up করতে হবে?</span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <p data-i18n="a14">না। কোনো account লাগে না, কোনো sign up-ও না — install করলেই ব্যবহার শুরু। আর app তোমার browsing দেখে না, পড়ে না, রাখেও না; browsing history কখনো সংগ্রহ বা বিক্রি করা হয় না — বিস্তারিত উপরের স্বচ্ছতা অংশে দেওয়া আছে।</p>
+          </details>
         </div>
       </div>
     </section>
@@ -1626,6 +1698,12 @@ html[lang="en"] .trust-chip:nth-child(4){width:122.156px;white-space:nowrap}
           q6:'Will Reels (Shorts / Reels / TikTok) be blocked?', a6:'TikTok is a separate app, so blocking it fully is easy. YouTube Shorts and Facebook Reels come from the same domains as the main apps, so DNS cannot separate them — that is why Phase 3 uses the accessibility method. Reels blocking is not in the first release — and we do not hide that either.',
           q7:'Is my data sent anywhere?', a7:'No. There is no tracking and no data sold to analytics. Why each permission is needed is written openly in the Transparency section above.',
           q8:'The install is taking long, or Play Protect shows a warning — is something wrong?', a8:'No. Google Play Protect scans every app installed from outside the Play Store — and that is why the install pauses near the end. Just wait, and do not tap Cancel; if a warning appears, choose “Install anyway”. How the app stays safe is set out plainly in the Safety & Transparency section above.',
+          q9:'Which phones does the app work on?', a9:'Any Android phone with the Private DNS feature — Android 9 or later. That includes Samsung, Xiaomi, Huawei and Pixel phones. The exact settings path differs by brand, and the Private DNS guide page on this site shows it step by step.',
+          q10:'Will the app drain my battery?', a10:'No. The app uses no VPN, and it runs no always-on background service of its own. Blocking happens through your phone’s own Private DNS setting, so the battery impact is minimal.',
+          q11:'Will banking or study apps be affected?', a11:'No. DNS filtering only affects lookups for blocked site categories. Banking/bKash, study, office and every other normal app keeps working exactly as before — it never interferes with them.',
+          q12:'Why can’t I turn protection off with one tap?', a12:'Deliberately. Turning it off requires passing the Unlock Exam — at least 8 of 10 questions correct (8/10), drawn from a bank of 108 questions. Fail once, and there is a 1-hour cooldown before you can try again. A one-tap switch would let a moment of impulse undo everything — that is exactly what this barrier is there to prevent.',
+          q13:'Are gambling sites blocked?', a13:'Not yet — that is the honest answer. Gambling blocking is planned, and it will be added based on user demand. For now, only adult sites are blocked.',
+          q14:'Do I need an account or sign-up?', a14:'No. No account and no sign-up — install it and start using it. And the app never sees, reads or stores your browsing; your browsing history is never collected or sold. The full detail is in the Transparency section above.',
           final_h:'Let your Iron Will journey begin today.',
           final_p:'Protection in one tap. Motivation every day. A rank for every clean day. Completely free — forever.',
           foot_note:'Completely free • No ads • Full transparency — for the protection of the youth.'
